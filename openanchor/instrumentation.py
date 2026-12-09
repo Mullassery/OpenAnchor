@@ -234,7 +234,7 @@ def enable_auto_instrumentation(
     if tracer_provider is None:
         tracer_provider = TracerProvider(resource=Resource.create({"service.name": "openanchor"}))
     # Most SDK TracerProvider implementations expose add_span_processor.
-    tracer_provider.add_span_processor(processor)
+    tracer_provider.add_span_processor(processor)  # type: ignore[arg-type]  # duck-typed SpanProcessor protocol
 
     names = list(instrumentors or _instrumentor_classes().keys())
     enabled: list[str] = []

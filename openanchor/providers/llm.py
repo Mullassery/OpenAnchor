@@ -129,7 +129,7 @@ class LLMProvider(ABC):
         """Convenience: capture a :class:`openanchor.collector.TokenEvent`
         from an :class:`LLMResponse` using the same ``capture_event``
         signature the rest of OpenAnchor expects."""
-        from .collector import OperationType, RequestPhase
+        from ..collector import OperationType, RequestPhase
 
         return collector.capture_event(
             call_id=call_id,
@@ -315,9 +315,10 @@ class LLMProviderRegistry:
         return self.get(name)
 
     def complete(self, prompt: str, name: Optional[str] = None, **kwargs: Any) -> LLMResponse:
-        provider = self.get(name or self._default)
-        if provider is None:
+        target = name or self._default
+        if target is None:
             raise RuntimeError("No default provider set — register one first.")
+        provider = self.get(target)
         return provider.complete(prompt, **kwargs)
 
 
