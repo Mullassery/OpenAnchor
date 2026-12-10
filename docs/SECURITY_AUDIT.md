@@ -1,7 +1,7 @@
 # Security Vulnerability Audit - openanchor
 
 **Audit Date:** 2026-10-27
-**Repository:** /Users/georgimullassery/Desktop/Projects/openanchor
+**Repository:** https://github.com/Mullassery/OpenAnchor
 **Total Findings:** 7
 
 ## Summary

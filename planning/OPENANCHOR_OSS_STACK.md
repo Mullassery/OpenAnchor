@@ -28,7 +28,7 @@
             ▼                             ▼
 ┌─────────────────────────────┐  ┌──────────────────────────────┐
 │ Layer 2a: Cost Intelligence │  │ Layer 2b: Retrieval Auditing │
-│ (PyCostAudit Integration)   │  │ (Pyvectorhound Integration)  │
+│ (PyCostAudit Integration)   │  │ (PyVectorHound Integration)  │
 │                             │  │                              │
 │ ├─ Real-time cost calc      │  │ ├─ Component isolation       │
 │ ├─ Pricing database         │  │ ├─ Root cause analysis       │
@@ -102,7 +102,7 @@ print(f"Cost: ${cost:.4f}")
 
 ---
 
-### Layer 2b: Pyvectorhound Integration
+### Layer 2b: PyVectorHound Integration
 
 **What:** RAG retrieval diagnostics + optimization
 
@@ -110,7 +110,7 @@ print(f"Cost: ${cost:.4f}")
 ```
 openanchor-rust/
 ├─ src/
-│  └─ retrieval_auditor.rs (NEW - wraps Pyvectorhound)
+│  └─ retrieval_auditor.rs (NEW - wraps PyVectorHound)
 
 Cargo.toml:
 [dependencies]
@@ -128,7 +128,7 @@ pyvectorhound = { path = "../Pyvectorhound/src" }  # TODO: verify path
 ```
 When DocIngest engine chunks PDFs + creates embeddings:
 
-1. Send queries through Pyvectorhound diagnostic
+1. Send queries through PyVectorHound diagnostic
 2. If retrieval quality <95%:
    ├─ Identify root cause (embedding? vector search? reranker?)
    ├─ Get recommendation (use different model, adjust threshold)
@@ -494,7 +494,7 @@ Cost Intelligence:
 └─ SQLite (historical storage)
 
 Retrieval Auditing:
-├─ Pyvectorhound (diagnostics)
+├─ PyVectorHound (diagnostics)
 ├─ OpenTelemetry (observability)
 └─ Vector DB choice (user selects)
 
@@ -536,7 +536,7 @@ openanchor/
 └─ openanchor-python/
    └─ src/openanchor/
        ├─ cost_calculator.py (wraps PyCostAudit)
-       └─ retrieval_auditor.py (wraps Pyvectorhound)
+       └─ retrieval_auditor.py (wraps PyVectorHound)
 ```
 
 ### At Runtime
@@ -552,7 +552,7 @@ guard = OpenAnchorRuntime(
 
 response = await guard.run_task("Analyze this PDF")
 print(guard.cost_meter.report())  # Via PyCostAudit
-print(guard.retrieval_audit.report())  # Via Pyvectorhound
+print(guard.retrieval_audit.report())  # Via PyVectorHound
 ```
 
 ---
@@ -563,7 +563,7 @@ print(guard.retrieval_audit.report())  # Via Pyvectorhound
 ✅ **Privacy first** — All data stays local (optional cloud)
 ✅ **Cost transparent** — You own all cost data
 ✅ **Community-driven** — Every component is OSS
-✅ **Leverages your work** — PyCostAudit + Pyvectorhound are core
+✅ **Leverages your work** — PyCostAudit + PyVectorHound are core
 ✅ **Modular** — Swap components without rewriting
 ✅ **Production-ready** — All tools battle-tested
 
@@ -576,10 +576,10 @@ print(guard.retrieval_audit.report())  # Via Pyvectorhound
 - ✅ Wire up cost tracking in runtime
 - ✅ CostMeter reports via PyCostAudit data
 
-**Phase 2 (v0.2):** Pyvectorhound integration
+**Phase 2 (v0.2):** PyVectorHound integration
 - ✅ Copy src/ into openanchor-rust
 - ✅ Wire up RAG diagnostics in DocIngest
-- ✅ Auto-fix retrieval issues based on Pyvectorhound recommendations
+- ✅ Auto-fix retrieval issues based on PyVectorHound recommendations
 
 **Phase 3 (v0.3):** Full observability
 - ✅ OpenTelemetry export (Jaeger/Prometheus)
@@ -616,7 +616,7 @@ openanchor-mono/
 │  │  │  └─ recommender.rs
 │  │  └─ Cargo.toml
 │  │
-│  └─ pyvectorhound-core/ (from Pyvectorhound)
+│  └─ pyvectorhound-core/ (from PyVectorHound)
 │     ├─ src/
 │     │  ├─ rag_diagnostics.rs
 │     │  └─ component_analyzer.rs

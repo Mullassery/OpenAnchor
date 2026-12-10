@@ -8,7 +8,7 @@ It's an **agent framework with automatic cost optimization built-in** - the only
 
 ```
 Same capabilities as competitors @ 60% cheaper
-└─ Powered by your own OSS projects (PyCostAudit + Pyvectorhound)
+└─ Powered by your own OSS projects (PyCostAudit + PyVectorHound)
 ```
 
 ---
@@ -24,7 +24,7 @@ Same capabilities as competitors @ 60% cheaper
 | **Market TAM** | ~1.2M agent builders, $350M+ addressable |
 | **Differentiation** | Automatic cost optimization (60% cheaper) |
 | **Stack** | 100% open-source (no vendor lock-in) |
-| **Your Code** | Reuse PyCostAudit + Pyvectorhound |
+| **Your Code** | Reuse PyCostAudit + PyVectorHound |
 | **Launch** | MVP v0.1 ready in 2-3 weeks |
 
 ---
@@ -50,7 +50,7 @@ Same capabilities as competitors @ 60% cheaper
 
 ### 2. **You Have the Tech Already**
 - **PyCostAudit:** Real-time cost tracking (done ✅)
-- **Pyvectorhound:** RAG diagnostics + optimization (done ✅)
+- **PyVectorHound:** RAG diagnostics + optimization (done ✅)
 - Both are production-quality, MIT licensed
 - Just wire them up into the runtime
 
@@ -91,7 +91,7 @@ Same capabilities as competitors @ 60% cheaper
 - ✅ Show exactly what each optimization saved
 - ✅ Historical tracking + recommendations
 
-### RAG Diagnostics (via Pyvectorhound)
+### RAG Diagnostics (via PyVectorHound)
 
 - ✅ Diagnose why retrieval is failing
 - ✅ Component isolation (embedding? vector search? reranker?)
@@ -110,7 +110,7 @@ Copy: crates/cost-reporter/ → openanchor-rust/src/cost_calculator.rs
 └─ Historical tracking
 ```
 
-### Pyvectorhound
+### PyVectorHound
 ```
 Copy: src/ → openanchor-rust/src/rag_auditor.rs
 ├─ RAG component diagnostics
@@ -219,7 +219,7 @@ Advantage: 60% cheaper, automatic, no learning curve
 - Competitors aren't addressing it
 
 ### Technical Risk: LOW ✅
-- You already have the core (PyCostAudit + Pyvectorhound)
+- You already have the core (PyCostAudit + PyVectorHound)
 - Rust backend: proven architecture (from PyCostAudit)
 - All integration points are clear
 
@@ -235,7 +235,7 @@ Advantage: 60% cheaper, automatic, no learning curve
 - ✅ **Name chosen:** OpenAnchor
 - ✅ **Market validated:** 1.2M TAM, $350M+ opportunity
 - ✅ **Tech stack defined:** 100% OSS
-- ✅ **Core reuse clear:** PyCostAudit + Pyvectorhound
+- ✅ **Core reuse clear:** PyCostAudit + PyVectorHound
 - ✅ **MVP scope tight:** 2-3 weeks
 - ✅ **Competitive moat:** Nobody else does auto cost optimization
 - ✅ **Revenue model:** Freemium → Enterprise ($190M+ potential)
@@ -265,7 +265,7 @@ Advantage: 60% cheaper, automatic, no learning curve
 2. **Day 1:** Copy projects
    ```bash
    git clone git@github.com:Mullassery/PyCostAudit.git
-   git clone git@github.com:Mullassery/Pyvectorhound.git
+   git clone git@github.com:Mullassery/PyVectorHound.git
    ```
 
 3. **Week 1:** Build runtime + LazyMCP (highest ROI)
@@ -290,7 +290,7 @@ OpenAnchor makes that waste visible and fixes it automatically.
 
 ## Questions to Answer Before Starting
 
-- [ ] Confirm PyCostAudit + Pyvectorhound copyrights (yours, MIT license?)
+- [ ] Confirm PyCostAudit + PyVectorHound copyrights (yours, MIT license?)
 - [ ] Decide: Monorepo (projects inside) or separate repos with Git submodules?
 - [ ] Pick: Who leads Rust development (you or hire?)?
 - [ ] Confirm: Target launch date (end of month?)?

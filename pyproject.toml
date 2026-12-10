@@ -57,10 +57,10 @@ docs = [
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/Mullassery/openanchor"
-"Bug Tracker" = "https://github.com/Mullassery/openanchor/issues"
-"Documentation" = "https://github.com/Mullassery/openanchor/blob/main/README.md"
-"Repository" = "https://github.com/Mullassery/openanchor.git"
+"Homepage" = "https://github.com/Mullassery/OpenAnchor"
+"Bug Tracker" = "https://github.com/Mullassery/OpenAnchor/issues"
+"Documentation" = "https://github.com/Mullassery/OpenAnchor/blob/main/README.md"
+"Repository" = "https://github.com/Mullassery/OpenAnchor.git"
 
 [tool.setuptools.packages.find]
 include = ["openanchor*", "pytokencalc*"]

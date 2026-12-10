@@ -321,7 +321,7 @@ optimizer = CostOptimizer(
 ### Reuses from Your Projects
 
 - **PyCostAudit-Multi** — Multi-API cost tracking (all 20+ cloud providers + 10+ open-source APIs)
-- **Pyvectorhound** — RAG quality diagnostics (optional, can be integrated)
+- **PyVectorHound** — RAG quality diagnostics (optional, can be integrated)
 - **Your infrastructure** — PostgreSQL, Redis, Qdrant/Chroma/Milvus (optional, enterprise)
 
 ---

@@ -179,11 +179,11 @@ Similar interface via NAPI bridge
 
 ### Files Generated
 
-- `/Users/georgimullassery/.claude/plans/COSTGUARD_PRODUCT_VISION.md`
-- `/Users/georgimullassery/.claude/plans/costguard-refined-strategy.md`
-- `/Users/georgimullassery/.claude/plans/cost-reduction-libraries.md`
-- `/Users/georgimullassery/.claude/plans/bright-riding-shannon.md`
-- `/Users/georgimullassery/.claude/plans/NAMING_OPTIONS.md`
+- `COSTGUARD_PRODUCT_VISION.md` (local planning note, not in this repo)
+- `costguard-refined-strategy.md` (local planning note, not in this repo)
+- `cost-reduction-libraries.md` (local planning note, not in this repo)
+- `bright-riding-shannon.md` (local planning note, not in this repo)
+- `NAMING_OPTIONS.md` (local planning note, not in this repo)
 
 ---
 
@@ -262,7 +262,7 @@ Similar interface via NAPI bridge
 ## Contacts & Resources
 
 **PyCostAudit foundation:**
-- Location: `/Users/georgimullassery/PyCostAudit/`
+- Location: `PyCostAudit/`
 - Reusable core: `src/cost_tracker.rs`, `src/pricing.rs`, `src/recommender.rs`
 - License: MIT (compatible)
 

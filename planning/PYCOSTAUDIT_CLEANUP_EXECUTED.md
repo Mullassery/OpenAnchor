@@ -137,7 +137,7 @@
 If you want the full cleanup applied on top of remote changes:
 
 ```bash
-cd /Users/georgimullassery/PyCostAudit
+cd PyCostAudit
 git checkout main
 
 # Delete all non-core files (same list as above)

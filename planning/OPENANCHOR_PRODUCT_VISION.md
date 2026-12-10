@@ -264,7 +264,7 @@ Python SDK auto-patches all LLM imports on load.
 - Leverages multi-API support (20+ cloud providers, 10+ open-source APIs)
 - Dependency: `from pycostaudit_multi import CostCalculator`
 
-**Pyvectorhound** (quality validation, v0.2+):
+**PyVectorHound** (quality validation, v0.2+):
 - Optional integration for advanced quality checks
 - Helps validate that optimizations don't degrade retrieval quality
 - Dependency: `from pyvectorhound import RAGDiagnostics` (if used)
@@ -283,7 +283,7 @@ OpenAnchor (Middleware)
 ├─ Python SDK
 │  ├─ Wraps any LLM
 │  ├─ Calls PyCostAudit-Multi for cost tracking
-│  └─ Optionally calls Pyvectorhound for quality validation
+│  └─ Optionally calls PyVectorHound for quality validation
 └─ Optimizations
    ├─ DocIngest (owned)
    ├─ LazyMCP (owned)
@@ -501,7 +501,7 @@ Not a billion-dollar platform. Not a Cursor competitor. Not a replacement for La
 
 **Month 1+:** Grow adoption, prove ROI (15-30% savings validation)
 
-**Month 6+:** Add paid tier, team features, optional Pyvectorhound integration
+**Month 6+:** Add paid tier, team features, optional PyVectorHound integration
 
 **Month 12+:** Cursor adds cost optimization; pivot to enterprise cost platform
 
