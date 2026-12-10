@@ -1,4 +1,4 @@
-# CostGuard: Complete Product Strategy Summary
+# OpenAnchor: Complete Product Strategy Summary
 
 ## The Core Insight
 **Users are locked into provider choices and old pricing decisions by inertia, not necessity.** They:
@@ -6,7 +6,7 @@
 2. Pick Groq or Together for open-source models and never compare → overpay 4-96x for same model
 3. Keep using full-file rewrites, verbose outputs, bloated system prompts — because competitors don't intercept these automatically
 
-## Three Discovery Gaps CostGuard Solves
+## Three Discovery Gaps OpenAnchor Solves
 
 ### Gap #1: Cloud Model Pricing Discovery
 - Users don't know market has moved 94.5% cheaper (625x variance exists)
@@ -45,7 +45,7 @@
 - One-click switching with regression testing + fallback
 - Works with ANY model user chooses (Claude, Gemini, Llama via Groq/DeepInfra/etc.)
 
-### CostGuard Middleware (Default-On)
+### OpenAnchor Middleware (Default-On)
 1. **DocIngest** → Auto-RAG PDFs (60-80% reduction)
 2. **LazyMCP** → Lazy-load tool schemas (50-70% reduction)
 3. **Diff-Based Output** → Only changed lines (30% reduction)

@@ -320,7 +320,7 @@ optimizer = CostOptimizer(
 
 ### Reuses from Your Projects
 
-- **PyCostAudit-Multi** — Multi-API cost tracking (all 20+ cloud providers + 10+ open-source APIs)
+- **OpenAnchor-Multi** — Multi-API cost tracking (all 20+ cloud providers + 10+ open-source APIs)
 - **PyVectorHound** — RAG quality diagnostics (optional, can be integrated)
 - **Your infrastructure** — PostgreSQL, Redis, Qdrant/Chroma/Milvus (optional, enterprise)
 
@@ -376,7 +376,7 @@ A: Free for <$10/month token spend. Pro: $19/mo. Pays for itself if you spend >$
 1. Read [`OPENANCHOR_PRODUCT_VISION.md`](OPENANCHOR_PRODUCT_VISION.md) (product strategy)
 2. Read [`OPENANCHOR_SDK_ARCHITECTURE.md`](OPENANCHOR_SDK_ARCHITECTURE.md) (how to integrate)
 3. Read [`OPENANCHOR_REFINED_STRATEGY.md`](OPENANCHOR_REFINED_STRATEGY.md) (development timeline)
-4. Week 0: Start building (Rust core + PyCostAudit-Multi)
+4. Week 0: Start building (Rust core + OpenAnchor-Multi)
 5. Week 3: Launch v0.1
 
 **Questions? Open a GitHub issue or discussion.**

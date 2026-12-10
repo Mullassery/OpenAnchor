@@ -58,7 +58,7 @@ But they don't know:
 ### The Promise
 
 ```
-Before CostGuard:        After CostGuard:
+Before OpenAnchor:        After OpenAnchor:
 ┌────────────────┐      ┌────────────────┐
 │  Your Agent    │      │  Your Agent    │
 │  (unchanged)   │      │  (unchanged)   │
@@ -70,7 +70,7 @@ Before CostGuard:        After CostGuard:
     Claude API             Claude API
                            (optimized input)
                            
-CostGuard does the heavy lifting:
+OpenAnchor does the heavy lifting:
 ✅ Auto-detect cost spikes
 ✅ Fix them before LLM call
 ✅ Report what was saved
@@ -100,7 +100,7 @@ CostGuard does the heavy lifting:
                          │
                          ▼
             ┌────────────────────────────┐
-            │  CostGuard Runtime (Rust)  │
+            │  OpenAnchor Runtime (Rust)  │
             │                            │
             │  ┌──────────────────────┐  │
             │  │ Task Classifier      │  │  Detect: What kind of task?
@@ -172,8 +172,8 @@ CostGuard does the heavy lifting:
 ┌──────────────────────────────────────────────────────────────┐
 │ Layer 1: Python/Node.js SDK (Developer Interface)           │
 │ ┌────────────────────────────────────────────────────────────┤
-│ from costguard import CostGuardRuntime                        │
-│ guard = CostGuardRuntime(model="claude-3-5-sonnet")          │
+│ from openanchor import OpenAnchorRuntime                        │
+│ guard = OpenAnchorRuntime(model="claude-3-5-sonnet")          │
 │ response = guard.run_task("Review this PDF")                 │
 │ print(guard.cost_meter.report())                             │
 └──────────────────────────────────────────────────────────────┘
@@ -187,7 +187,7 @@ CostGuard does the heavy lifting:
 │       ↓              ↓                    ↓                   │
 │    (10ms)         (15ms)              (30ms)                  │
 │                                                               │
-│ Reuses from PyCostAudit:                                      │
+│ Reuses from OpenAnchor:                                      │
 │  - cost_calculator.rs (real-time cost tracking)              │
 │  - pricing.rs (model pricing database)                       │
 │  - recommender.rs (optimization suggestions)                 │
@@ -212,7 +212,7 @@ CostGuard does the heavy lifting:
 │  └─ Disk                                                      │
 │                                                               │
 │ Cost Tracking:        Authentication:                         │
-│ ├─ PyCostAudit        ├─ OAuth (GitHub/Google)               │
+│ ├─ OpenAnchor        ├─ OAuth (GitHub/Google)               │
 │ ├─ Custom logging    ├─ API keys                             │
 │ └─ SQLite            └─ None (local-only)                    │
 └──────────────────────────────────────────────────────────────┘
@@ -231,10 +231,10 @@ Day 0: Discovery
   └─ Reads 2-min quick start
 
 Day 1: Installation
-  └─ pip install costguard
+  └─ pip install openanchor
   └─ Replace 3 lines in agent code:
      OLD: response = await claude.run_task(prompt)
-     NEW: guard = CostGuardRuntime()
+     NEW: guard = OpenAnchorRuntime()
           response = await guard.run_task(prompt)
   └─ No configuration needed (defaults work)
 
@@ -249,14 +249,14 @@ Day 1 (first run):
      └─ Total: -62% ($0.45 → $0.17)
 
 Day 3-5: Trust building
-  └─ Run 100+ tasks through CostGuard
+  └─ Run 100+ tasks through OpenAnchor
   └─ Quality Guardian runs A/B tests
   └─ No issues detected; full trust achieved
-  └─ User shares on Twitter: "Just saved $2k/month with CostGuard"
+  └─ User shares on Twitter: "Just saved $2k/month with OpenAnchor"
 
 Day 30: ROI
   └─ Monthly bill: $1,200 → $450
-  └─ CostGuard Pro ($19/month) pays for itself day 1
+  └─ OpenAnchor Pro ($19/month) pays for itself day 1
   └─ Upgrade to Pro: team dashboard, model recommendations
 ```
 
@@ -266,16 +266,16 @@ Day 30: ROI
 Week 0: Problem discovery
   └─ Finance asks: "Why is our AI budget $50K/month?"
   └─ Can't explain it to CFO
-  └─ PyCostAudit shows: MCP (30%), Docs (25%), Context (20%)
+  └─ OpenAnchor shows: MCP (30%), Docs (25%), Context (20%)
   └─ Realizes: $35K is waste, not necessity
 
-Week 1: CostGuard deployment
-  └─ Pilot: 5 developers use CostGuard
+Week 1: OpenAnchor deployment
+  └─ Pilot: 5 developers use OpenAnchor
   └─ Measure: $50K → $18K on pilot group
   └─ Business case: Roll out to 50 developers
 
 Week 2-3: Rollout
-  └─ Deploy CostGuard to all agent pipelines
+  └─ Deploy OpenAnchor to all agent pipelines
   └─ Team dashboard shows per-developer spend
   └─ Anomaly alerts on Slack (budget spike)
   └─ Auto-recommendations: "Switch to Sonnet on simple tasks"
@@ -299,13 +299,13 @@ Week 1: First PR
   └─ Adds new optimizer for "image URL batch download"
   └─ Writes tests, updates docs
   └─ PR merged; sees name in changelog
-  └─ Shares with friends: "I contributed to CostGuard"
+  └─ Shares with friends: "I contributed to OpenAnchor"
 
 Month 2-3: Regular contributor
   └─ Owns "ModelRouter" optimization
   └─ Contributes model discovery improvements
   └─ Becomes maintainer (500+ stars)
-  └─ Speaks about CostGuard at AI engineering conference
+  └─ Speaks about OpenAnchor at AI engineering conference
 ```
 
 ---
@@ -315,7 +315,7 @@ Month 2-3: Regular contributor
 ### MVP v0.1 (Week 1-3)
 
 ```
-CostGuard Core
+OpenAnchor Core
 ├─ Cost Interception Runtime
 │  ├─ Task Classifier
 │  │  └─ Detect: code review, PDF analysis, web research, etc.
@@ -363,8 +363,8 @@ CostGuard Core
 │  └─ Export reports
 │
 └─ APIs
-   ├─ Python SDK (pip install costguard)
-   ├─ Node.js SDK (npm install costguard)
+   ├─ Python SDK (pip install openanchor)
+   ├─ Node.js SDK (npm install openanchor)
    └─ REST API for dashboards
 
 v0.2 additions (Week 4-5):
@@ -387,7 +387,7 @@ v0.2 additions (Week 4-5):
 
 ```
 ╔════════════════════════════════════════════════════════════╗
-║                    COSTGUARD DASHBOARD                     ║
+║                    OPENANCHOR DASHBOARD                     ║
 ╠════════════════════════════════════════════════════════════╣
 ║                                                            ║
 ║  Session Overview                                          ║
@@ -396,8 +396,8 @@ v0.2 additions (Week 4-5):
 ║  │ Model: claude-3-5-sonnet (auto-selected)            │  ║
 ║  │ Status: ✅ Completed (2.3s)                         │  ║
 ║  │                                                     │  ║
-║  │ Cost Without CostGuard: $0.45                      │  ║
-║  │ Cost With CostGuard:    $0.17                      │  ║
+║  │ Cost Without OpenAnchor: $0.45                      │  ║
+║  │ Cost With OpenAnchor:    $0.17                      │  ║
 ║  │ Savings:                ⬇️  -62% ($0.28)           │  ║
 ║  └─────────────────────────────────────────────────────┘  ║
 ║                                                            ║
@@ -438,8 +438,8 @@ v0.2 additions (Week 4-5):
 ║                                                            ║
 ║  Monthly Projection (Based on 100 queries/day)           ║
 ║  ┌─────────────────────────────────────────────────────┐  ║
-║  │ Without CostGuard: $1,350/month                     │  ║
-║  │ With CostGuard:     $510/month                      │  ║
+║  │ Without OpenAnchor: $1,350/month                     │  ║
+║  │ With OpenAnchor:     $510/month                      │  ║
 ║  │ Annual Savings:     $10,080                         │  ║
 ║  └─────────────────────────────────────────────────────┘  ║
 ║                                                            ║
@@ -451,16 +451,16 @@ v0.2 additions (Week 4-5):
 
 ```python
 # Simple: Works out of the box
-from costguard import CostGuardRuntime
+from openanchor import OpenAnchorRuntime
 
-guard = CostGuardRuntime(
+guard = OpenAnchorRuntime(
     model="claude-3-5-sonnet"  # or any model
 )
 
 # All optimizations enabled by default
 response = await guard.run_task(
     prompt="Review this code for security issues",
-    context={"file": "auth.rs"},  # CostGuard handles extraction
+    context={"file": "auth.rs"},  # OpenAnchor handles extraction
     tools={"github": GitHubMCP(), "slack": SlackMCP()}
 )
 
@@ -476,7 +476,7 @@ print(guard.cost_meter.report())
 
 
 # Advanced: Fine-tune behavior
-guard = CostGuardRuntime(
+guard = OpenAnchorRuntime(
     model="claude-3-5-sonnet",
     optimizers={
         "lazy_mcp": {"enabled": True, "quality_threshold": 0.95},
@@ -492,7 +492,7 @@ guard = CostGuardRuntime(
 
 ```
 ╔════════════════════════════════════════════════════════════╗
-║              COSTGUARD TEAM DASHBOARD (v0.2)               ║
+║              OPENANCHOR TEAM DASHBOARD (v0.2)               ║
 ╠════════════════════════════════════════════════════════════╣
 ║                                                            ║
 ║  Org Overview                          7-Day Trend        ║
@@ -501,7 +501,7 @@ guard = CostGuardRuntime(
 ║  │ Budget: $50,000      │          │        ╱╲       │   ║
 ║  │ Utilization: 36.8%   │          │       ╱  ╲___   │   ║
 ║  │                      │          │ $10K          │   ║
-║  │ Saved (w/CostGuard): │          │      ▌ +CG   │   ║
+║  │ Saved (w/OpenAnchor): │          │      ▌ +CG   │   ║
 ║  │ $32,000 (-64%)       │          │      ▌        │   ║
 ║  └──────────────────────┘          └──────────────────┘   ║
 ║                                                            ║
@@ -523,7 +523,7 @@ guard = CostGuardRuntime(
 ║  │    Top task: "Fine-tune model" (not optimizable)     ║
 ║  │    Recommendation: Use smaller model or batch        ║
 ║  │                                                       ║
-║  │ 🟡 Deploy job running without CostGuard             ║
+║  │ 🟡 Deploy job running without OpenAnchor             ║
 ║  │    3 agents using default OpenAI (expensive!)        ║
 ║  │    Recommendation: Switch to claude + enable guard   ║
 ║  │                                                       ║
@@ -562,7 +562,7 @@ guard = CostGuardRuntime(
 ### Rust Backend (Core Runtime)
 
 ```
-costguard-rust/
+openanchor-rust/
 ├── Cargo.toml
 ├── src/
 │   ├── lib.rs (expose via PyO3/NAPI)
@@ -583,7 +583,7 @@ costguard-rust/
 │   │   └─ output_compressor.rs (Caveman + semantic)
 │   ├── quality_guardian.rs (regression testing)
 │   ├── cost_meter.rs (cost attribution tracking)
-│   ├── cost_calculator.rs (reuse from PyCostAudit)
+│   ├── cost_calculator.rs (reuse from OpenAnchor)
 │   └─ utils/
 │       ├─ tokenizer.rs (token counting)
 │       └─ caching.rs (prompt cache hits)
@@ -604,9 +604,9 @@ Dependencies:
 ### Python Wrapper
 
 ```
-costguard-python/
-├── costguard/
-│   ├── __init__.py (main CostGuardRuntime class)
+openanchor-python/
+├── openanchor/
+│   ├── __init__.py (main OpenAnchorRuntime class)
 │   ├── runtime.py (Python wrapper around Rust via PyO3)
 │   ├── sdk.py (high-level API)
 │   ├── cost_meter.py (dashboard + reporting)
@@ -636,9 +636,9 @@ Dependencies:
 ### Node.js Wrapper
 
 ```
-costguard-node/
+openanchor-node/
 ├── src/
-│   ├── index.ts (main CostGuardRuntime class)
+│   ├── index.ts (main OpenAnchorRuntime class)
 │   ├── runtime.ts (Rust bridge via NAPI)
 │   ├── types.ts (TypeScript interfaces)
 │   ├── cost-meter.ts (reporting)
@@ -649,7 +649,7 @@ costguard-node/
 └── examples/
 
 Dependencies:
-├── @napi-rs/costguard (Rust bridge)
+├── @napi-rs/openanchor (Rust bridge)
 ├── zod (validation)
 └── axios (HTTP)
 ```
@@ -659,12 +659,12 @@ Dependencies:
 ```
 Local Development:
 ├── Docker: docker-compose up (SQLite + Redis)
-└── CLI: costguard serve (local daemon)
+└── CLI: openanchor serve (local daemon)
 
 Production:
 ├── Rust binary (standalone <50MB)
-├── Python pip: pip install costguard
-├── Node.js npm: npm install costguard
+├── Python pip: pip install openanchor
+├── Node.js npm: npm install openanchor
 └── Cloud: Deploy to AWS Lambda, Vercel, Cloud Functions
            (Rust binary runs in-process, <1s cold start)
 
@@ -725,7 +725,7 @@ All LLM users:                          ~10M globally
 ├─ Startups/agencies:                   ~1M (high spend)
 └─ Enterprises:                         ~4M (very high spend)
 
-Target customers (CostGuard):           ~200K
+Target customers (OpenAnchor):           ~200K
 ├─ High-spend users (>$100/month):      ~50K
 ├─ Teams (5+ developers):               ~100K
 └─ Enterprise (50+ developers):         ~50K
@@ -741,7 +741,7 @@ Revenue potential:
 
 ### Positioning: Direct Competition - Agent Framework with Cost Built-In
 
-**CostGuard IS a complete agent framework - like OpenClaw, Hermes, Claude Code, Codex CLI - with automatic cost optimization as its core differentiator.**
+**OpenAnchor IS a complete agent framework - like OpenClaw, Hermes, Claude Code, Codex CLI - with automatic cost optimization as its core differentiator.**
 
 ```
 Old way (competitors):
@@ -752,9 +752,9 @@ Old way (competitors):
 │ Codex CLI   │  ──▶ OpenAI-native at $35/day
 └─────────────┘
 
-New way (CostGuard):
+New way (OpenAnchor):
 ┌──────────────────────────────────────┐
-│ CostGuard                            │
+│ OpenAnchor                            │
 │ ┌──────────────────────────────────┐ │
 │ │ Same capabilities as:            │ │
 │ │ ├─ 24/7 execution (OpenClaw)     │ │
@@ -772,7 +772,7 @@ New way (CostGuard):
 ### Competitive Positioning vs Each Framework
 
 **vs OpenClaw:**
-| Feature | OpenClaw | CostGuard |
+| Feature | OpenClaw | OpenAnchor |
 |---------|----------|-----------|
 | Multi-model | ✅ | ✅ |
 | 24/7 execution | ✅ | ✅ |
@@ -782,7 +782,7 @@ New way (CostGuard):
 | **Winner** | Breadth | **Cost + Breadth** |
 
 **vs Hermes Agent:**
-| Feature | Hermes | CostGuard |
+| Feature | Hermes | OpenAnchor |
 |---------|--------|-----------|
 | Self-learning | ✅ | ❌ (not needed) |
 | Real-time cost optimization | ❌ | ✅ ONLY |
@@ -791,7 +791,7 @@ New way (CostGuard):
 | **Winner** | Learning | **Cost + Capabilities** |
 
 **vs Claude Code:**
-| Feature | Claude Code | CostGuard |
+| Feature | Claude Code | OpenAnchor |
 |---------|-------------|-----------|
 | Deep codebase reasoning | ✅✅ | ✅ |
 | Automatic cost optimization | ❌ | ✅ ONLY |
@@ -800,7 +800,7 @@ New way (CostGuard):
 | **Winner** | Reasoning depth | **Cost + Multi-model** |
 
 **vs Codex CLI:**
-| Feature | Codex CLI | CostGuard |
+| Feature | Codex CLI | OpenAnchor |
 |---------|-----------|-----------|
 | OpenAI-native polish | ✅ | ❌ (but multi-model) |
 | Automatic cost optimization | ❌ | ✅ ONLY |
@@ -810,7 +810,7 @@ New way (CostGuard):
 
 ### Strategic Differentiation
 
-**What CostGuard has that nobody else does:**
+**What OpenAnchor has that nobody else does:**
 
 1. **Automatic cost optimization as core feature** (not bolted-on)
 2. **Real-time spike interception** (before tokens are spent)
@@ -821,26 +821,26 @@ New way (CostGuard):
 7. **Auto-document processing** (solves the $32/day PDF tax)
 
 **Positioning statement:**
-> "CostGuard is the only agent framework designed from day one to be cheap. All competitors optimize for capability; we optimize for capability per dollar."
+> "OpenAnchor is the only agent framework designed from day one to be cheap. All competitors optimize for capability; we optimize for capability per dollar."
 
 ### vs NemoClaw/OpenShell (NVIDIA's security layer):
 
 **NemoClaw provides:** Security, isolation, policy enforcement
-**CostGuard provides:** Cost optimization + quality
+**OpenAnchor provides:** Cost optimization + quality
 
 **Integration strategy:**
-- NemoClaw users can run CostGuard agents inside OpenShell sandbox
-- CostGuard benefits from NemoClaw's isolation guarantees
-- Position: "Secure AND cheap agents" (OpenShell + CostGuard combo)
+- NemoClaw users can run OpenAnchor agents inside OpenShell sandbox
+- OpenAnchor benefits from NemoClaw's isolation guarantees
+- Position: "Secure AND cheap agents" (OpenShell + OpenAnchor combo)
 
-### vs PyCostAudit (our own product):
+### vs OpenAnchor (our own product):
 
-**PyCostAudit:** Historical cost analytics + reporting
-**CostGuard:** Real-time cost prevention + optimization
+**OpenAnchor:** Historical cost analytics + reporting
+**OpenAnchor:** Real-time cost prevention + optimization
 
 **Positioning:** Separate products, complementary use:
-- PyCostAudit: "Analyze where you spent money" (reporting)
-- CostGuard: "Spend less money in the first place" (prevention)
+- OpenAnchor: "Analyze where you spent money" (reporting)
+- OpenAnchor: "Spend less money in the first place" (prevention)
 - Enterprise customers use both: track historical (audit) + prevent future (guard)
 ```
 
@@ -893,7 +893,7 @@ Month 6: V1.0 release (production-ready)
 
 ## Conclusion
 
-CostGuard is not just a tool; it's a paradigm shift:
+OpenAnchor is not just a tool; it's a paradigm shift:
 
 **Before:** Users manage token costs manually (educated guessing, trial-and-error)
 **After:** Costs are optimized automatically, users focus on building

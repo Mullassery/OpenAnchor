@@ -1,4 +1,4 @@
-# PyCostAudit v0.6: Token Consumption Model Redesign
+# OpenAnchor v0.6: Token Consumption Model Redesign
 
 **Problem:** v0.5 assumes all tokens work like Claude (uniform input/output rates). Multi-LLM reality is far more complex.
 
@@ -259,12 +259,12 @@ class CostCalculator:
 
 ```python
 # v0.5 code (still works in v0.6)
-from pycostaudit import CostCalculator
+from openanchor import CostCalculator
 calc = CostCalculator()
 cost = calc.calculate("anthropic", "claude-3-5-sonnet", 1000, 250)
 
 # New v0.6 code (explicit provider-specific data)
-from pycostaudit import CostCalculator, UsageData, GroqSpeedTieredModel
+from openanchor import CostCalculator, UsageData, GroqSpeedTieredModel
 usage = UsageData(
     provider="groq",
     model="llama-70b",

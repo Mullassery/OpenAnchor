@@ -1,6 +1,6 @@
-# PyCostAudit-Multi v0.5: Focused Scope (No Scope Creep)
+# OpenAnchor-Multi v0.5: Focused Scope (No Scope Creep)
 
-**Context:** PyCostAudit has 50+ documentation files from various phases. This doc clarifies EXACTLY what should ship in v0.5 to support OpenAnchor.
+**Context:** OpenAnchor has 50+ documentation files from various phases. This doc clarifies EXACTLY what should ship in v0.5 to support OpenAnchor.
 
 ---
 
@@ -20,7 +20,7 @@
 - ✅ Basic reporting (today, week, month)
 
 ### Interface: Minimal but Useful
-- ✅ Python SDK (pip install pycostaudit-multi)
+- ✅ Python SDK (pip install openanchor-multi)
 - ✅ Simple CLI (query today's costs, compare providers)
 - ✅ REST API (for dashboard access)
 - ✅ Documentation (library usage + OpenAnchor integration)
@@ -70,7 +70,7 @@
 - ❌ Task-based model selector
 - ❌ Quality/cost/speed tradeoff analysis
 - ❌ Automatic benchmarking
-- **Reason:** This is OpenAnchor's job, not PyCostAudit-Multi's. Keep separation clean.
+- **Reason:** This is OpenAnchor's job, not OpenAnchor-Multi's. Keep separation clean.
 - **Defer to:** v0.2 (if needed as standalone tool)
 
 ### ❌ Web Dashboard
@@ -95,7 +95,7 @@
 - ❌ GitHub operations cost tracking
 - ❌ File operation breakdown
 - ❌ Claude Code skill
-- **Reason:** PyCostAudit-Multi is provider-agnostic, not Claude-specific.
+- **Reason:** OpenAnchor-Multi is provider-agnostic, not Claude-specific.
 - **Deprecate:** Claude-only code is removed.
 
 ---
@@ -106,14 +106,14 @@
 
 ```python
 # 1. Cost calculation (the MVP)
-from pycostaudit_multi import CostCalculator
+from openanchor_multi import CostCalculator
 
 calc = CostCalculator()
 cost = calc.calculate("anthropic", "claude-3-5-sonnet", 1000, 250)
 # Returns: 0.00825
 
 # 2. Cost tracking (the storage)
-from pycostaudit_multi import CostTracker
+from openanchor_multi import CostTracker
 
 tracker = CostTracker()
 tracker.track(
@@ -129,7 +129,7 @@ report = tracker.report(period="day")
 # Returns: {"by_provider": {...}, "by_model": {...}, "by_task_type": {...}, "total": 0.00825}
 
 # 4. Provider comparison (nice to have, but simple)
-from pycostaudit_multi import ProviderComparison
+from openanchor_multi import ProviderComparison
 
 comp = ProviderComparison()
 result = comp.same_model_different_providers("llama-70b")
@@ -139,7 +139,7 @@ result = comp.same_model_different_providers("llama-70b")
 ### Files Structure (Clean)
 
 ```
-PyCostAudit/
+OpenAnchor/
 ├─ Cargo.toml                # Rust workspace
 ├─ pyproject.toml            # Python package
 ├─ README.md                 # Main docs (START HERE)
@@ -153,7 +153,7 @@ PyCostAudit/
 │  └─ storage.rs
 │
 ├─ python/
-│  ├─ pycostaudit_multi/
+│  ├─ openanchor_multi/
 │  │  ├─ cost_calculator.py
 │  │  ├─ cost_tracker.py
 │  │  ├─ provider_comparison.py
@@ -209,9 +209,9 @@ PyCostAudit/
 
 ### Week 2
 - [ ] **CLI**
-  - [ ] `pycostaudit-multi today` (today's costs)
-  - [ ] `pycostaudit-multi compare --model llama-70b` (provider comparison)
-  - [ ] `pycostaudit-multi by-provider` (breakdown)
+  - [ ] `openanchor-multi today` (today's costs)
+  - [ ] `openanchor-multi compare --model llama-70b` (provider comparison)
+  - [ ] `openanchor-multi by-provider` (breakdown)
 
 - [ ] **Documentation**
   - [ ] README (what it does, who should use it)
@@ -222,7 +222,7 @@ PyCostAudit/
 - [ ] **Launch**
   - [ ] PyPI release
   - [ ] GitHub release
-  - [ ] Announce to PyCostAudit users
+  - [ ] Announce to OpenAnchor users
 
 ---
 
@@ -231,14 +231,14 @@ PyCostAudit/
 - ✅ CostCalculator accuracy: ±1% vs actual API bills
 - ✅ Calculation latency: <5ms per operation
 - ✅ Support 20+ cloud + 10+ open-source APIs
-- ✅ OpenAnchor can call PyCostAudit-Multi cost calculation without modification
+- ✅ OpenAnchor can call OpenAnchor-Multi cost calculation without modification
 - ✅ Basic CLI works (query today's costs, compare providers)
 - ✅ 200+ PyPI downloads in week 1
 - ✅ Documentation clear enough that OpenAnchor can integrate
 
 ---
 
-## What PyCostAudit-Multi IS vs ISN'T
+## What OpenAnchor-Multi IS vs ISN'T
 
 ### IS
 ✅ A cost calculation library for multi-API LLM environments
@@ -259,7 +259,7 @@ PyCostAudit/
 
 ## Conclusion
 
-**PyCostAudit-Multi v0.5 is laser-focused:**
+**OpenAnchor-Multi v0.5 is laser-focused:**
 
 One job: Track multi-API LLM costs accurately.
 

@@ -120,7 +120,7 @@ honest pricing and cross-platform stability. No LangChain stack required."
 Sits between user → agent runtime and intercepts every input/output:
 
 ```
-User Input → [CostGuard Middleware] → Agent Runtime → LLM API
+User Input → [OpenAnchor Middleware] → Agent Runtime → LLM API
                      ↓
             - Spike detector (classify input type)
             - Auto-optimizer (apply ALL default cost reductions)
@@ -316,7 +316,7 @@ User Input → [CostGuard Middleware] → Agent Runtime → LLM API
    - Simple UI: "Save $X/month by switching to Model Y" with one-click approval
    - Regression test + fallback on switch
 
-2. **CostGuard Middleware (Default-On)** — All of these active by default, no configuration needed:
+2. **OpenAnchor Middleware (Default-On)** — All of these active by default, no configuration needed:
    - **DocIngest Engine** — PDF/doc → auto-RAG pipeline (solves Spike #1; 60-80% reduction)
    - **LazyMCP Loader** — tool schema lazy loading (solves Spike #2; 50-70% reduction)
    - **Diff-Based Output** — Only changed lines in file edits (solves Spike #4.5; 30% reduction from Claude Code's full rewrites)
@@ -363,9 +363,9 @@ Lean into the cost-reduction story as the pricing model:
 1. **Cloud Model Pricing:** Users pick a model once (Claude Opus, 6 months ago) and never discover market has moved 94.5% cheaper (625x variance for same task)
 2. **Open-Source API Provider Lock-In:** Users pick an inference provider (Groq, Together) once and never discover they're paying 4-96x more for the same model; Llama 70B is $0.59/M on Groq but $0.23/M on DeepInfra; prices change every 2-4 months; 45% of users now using Chinese models at 1-2¢/M but don't know
 
-**Solution:** CostGuard platform with two discovery layers:
+**Solution:** OpenAnchor platform with two discovery layers:
 1. **ModelIntelligence (Cloud + Open-Source):** Continuously discovers cheaper cloud models AND cheaper inference providers for open-source models. Auto-benchmarks on your real tasks. One-click switches with regression testing + fallback.
-2. **CostGuard Middleware:** Automatically intercepts known cost spikes — PDFs, MCP overhead, long sessions, runaway loops — before tokens are spent
+2. **OpenAnchor Middleware:** Automatically intercepts known cost spikes — PDFs, MCP overhead, long sessions, runaway loops — before tokens are spent
 
 **Evidence:**
 - **Cloud model discovery:** Claude Opus 6mo ago $15/M → now $5/M (67% drop); Gemini Flash $0.02/M (99.7% drop); most users don't know

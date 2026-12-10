@@ -1,12 +1,12 @@
-# PyCostAudit Code Audit: What to Keep vs Delete for v0.5
+# OpenAnchor Code Audit: What to Keep vs Delete for v0.5
 
-**Context:** PyCostAudit codebase has accumulated features for forecasting, compliance, reporting, dashboards, and Claude-specific integrations. For v0.5 (multi-API cost core), we need to ruthlessly cut scope.
+**Context:** OpenAnchor codebase has accumulated features for forecasting, compliance, reporting, dashboards, and Claude-specific integrations. For v0.5 (multi-API cost core), we need to ruthlessly cut scope.
 
 ---
 
 ## Code Inventory
 
-### Python Package (pycostaudit/)
+### Python Package (openanchor/)
 **Total: 34 files, ~500KB, estimated 15,000+ lines of code**
 
 ---
@@ -160,7 +160,7 @@
 
 ### ❌ `recommendations_engine.py` (21.4KB)
 - **Purpose:** Generate cost reduction recommendations
-- **Why delete:** **This is OpenAnchor's job, not PyCostAudit's**. PyCostAudit-Multi should only calculate costs, not recommend models/providers.
+- **Why delete:** **This is OpenAnchor's job, not OpenAnchor's**. OpenAnchor-Multi should only calculate costs, not recommend models/providers.
 - **Action:** DELETE entirely
 - **Note:** Provider comparison stays (simple, factual), but NO intelligence/recommendations
 
@@ -267,8 +267,8 @@
 ## What Remains: v0.5 Core
 
 ```
-PyCostAudit/
-├─ pycostaudit/
+OpenAnchor/
+├─ openanchor/
 │  ├─ __init__.py               ✅ (KEEP, simplify exports)
 │  ├─ cost_calculator.py        ✅ (KEEP, core)
 │  ├─ cost_model.py             ✅ (KEEP, core)
@@ -307,46 +307,46 @@ git push origin v0.4-backup
 ### Phase 3: Delete Files
 ```bash
 # Delete forecasting
-rm pycostaudit/ml_forecasting_service.py
-rm pycostaudit/forecasting_service.py
-rm pycostaudit/ml_token_estimator.py
-rm pycostaudit/anomaly_detection.py
+rm openanchor/ml_forecasting_service.py
+rm openanchor/forecasting_service.py
+rm openanchor/ml_token_estimator.py
+rm openanchor/anomaly_detection.py
 
 # Delete compliance
-rm pycostaudit/compliance_audit.py
-rm pycostaudit/compliance_reporting.py
-rm pycostaudit/observability_export.py
-rm pycostaudit/telemetry.py
+rm openanchor/compliance_audit.py
+rm openanchor/compliance_reporting.py
+rm openanchor/observability_export.py
+rm openanchor/telemetry.py
 
 # Delete alerting & reporting
-rm pycostaudit/alerts_service.py
-rm pycostaudit/alerts_cli.py
-rm pycostaudit/alerting.py
-rm pycostaudit/reports_service.py
-rm pycostaudit/reports_cli.py
-rm pycostaudit/custom_report_builder.py
-rm pycostaudit/reporting.py
+rm openanchor/alerts_service.py
+rm openanchor/alerts_cli.py
+rm openanchor/alerting.py
+rm openanchor/reports_service.py
+rm openanchor/reports_cli.py
+rm openanchor/custom_report_builder.py
+rm openanchor/reporting.py
 
 # Delete recommendations
-rm pycostaudit/recommendations_engine.py
-rm pycostaudit/detailed_recommendations.py
+rm openanchor/recommendations_engine.py
+rm openanchor/detailed_recommendations.py
 
 # Delete team management
-rm pycostaudit/multi_org_manager.py
-rm pycostaudit/user_context.py
-rm pycostaudit/advanced_filters.py
-rm pycostaudit/detailed_token_classifier.py
+rm openanchor/multi_org_manager.py
+rm openanchor/user_context.py
+rm openanchor/advanced_filters.py
+rm openanchor/detailed_token_classifier.py
 
 # Delete Claude-specific
-rm pycostaudit/anthropic_integration.py
-rm pycostaudit/token_classifier.py
+rm openanchor/anthropic_integration.py
+rm openanchor/token_classifier.py
 
 # Delete CLI/interactive
-rm pycostaudit/cli_interactive.py
-rm pycostaudit/interactive_guide.py
+rm openanchor/cli_interactive.py
+rm openanchor/interactive_guide.py
 
 # Delete dashboard
-rm -rf pycostaudit/dashboard/
+rm -rf openanchor/dashboard/
 
 # Delete tests for deleted features
 rm tests/test_forecasting.py
@@ -395,7 +395,7 @@ from .persistence import PersistenceManager
 ### Phase 7: Commit
 ```bash
 git add -A
-git commit -m "PyCostAudit v0.5: Cut scope - remove forecasting, compliance, reporting, dashboards
+git commit -m "OpenAnchor v0.5: Cut scope - remove forecasting, compliance, reporting, dashboards
 
 DELETIONS (26 files, ~800KB):
 - Forecasting: ml_forecasting_service, forecasting_service, anomaly_detection, ml_token_estimator
@@ -432,7 +432,7 @@ Co-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>"
 
 After deletion, verify:
 
-- [ ] `python -c "from pycostaudit import CostCalculator; print('✅ Import works')"` succeeds
+- [ ] `python -c "from openanchor import CostCalculator; print('✅ Import works')"` succeeds
 - [ ] Core tests pass: `pytest tests/test_cost_model.py tests/test_database_schema.py -v`
 - [ ] No broken imports in __init__.py
 - [ ] No leftover references to deleted modules
@@ -489,4 +489,4 @@ Total: 5 days to production-ready v0.5 codebase.
 
 ---
 
-**PyCostAudit v0.5: From 15,000 lines of wandering code to 2,000 lines of focused cost tracking.**
+**OpenAnchor v0.5: From 15,000 lines of wandering code to 2,000 lines of focused cost tracking.**

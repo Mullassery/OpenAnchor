@@ -1,9 +1,9 @@
-# PyCostAudit v0.5: Cleanup Execution Summary
+# OpenAnchor v0.5: Cleanup Execution Summary
 
 ## Status: PARTIALLY EXECUTED ✅ (with merge complications)
 
 **Date:** July 14, 2026
-**Repository:** ../PyCostAudit
+**Repository:** ../OpenAnchor
 **Branch:** main
 
 ---
@@ -57,7 +57,7 @@
 - ❌ backend_service.py
 
 **Dashboard (entire directory):**
-- ❌ pycostaudit/dashboard/ (including all React frontend)
+- ❌ openanchor/dashboard/ (including all React frontend)
 
 **Tests (10):**
 - ❌ test_forecasting.py
@@ -91,7 +91,7 @@
 
 **test_integration.py:**
 - Updated imports to use v0.5 APIs
-- Removed import of non-existent PyCostAudit class
+- Removed import of non-existent OpenAnchor class
 
 ### 📊 Code Metrics
 
@@ -104,7 +104,7 @@
 ### ✅ Git Commit
 
 **Commit hash:** d2a0f2b
-**Message:** "PyCostAudit v0.5: Aggressive scope cleanup - 82% code reduction"
+**Message:** "OpenAnchor v0.5: Aggressive scope cleanup - 82% code reduction"
 **Stats:**
 - 55 files changed
 - 935 insertions(+)
@@ -137,12 +137,12 @@
 If you want the full cleanup applied on top of remote changes:
 
 ```bash
-cd PyCostAudit
+cd OpenAnchor
 git checkout main
 
 # Delete all non-core files (same list as above)
-rm pycostaudit/advanced_filters.py pycostaudit/alerting.py ... [all 26]
-rm -rf pycostaudit/dashboard/
+rm openanchor/advanced_filters.py openanchor/alerting.py ... [all 26]
+rm -rf openanchor/dashboard/
 rm tests/test_forecasting.py tests/test_compliance_audit.py ... [all 10]
 
 # Update __init__.py (same changes as above)
@@ -185,7 +185,7 @@ If the budget enforcement feature is valuable and you want to keep it:
 
 **Keep the cleanup.** Re-apply it on top of current remote state. The budget enforcement feature can coexist with the cleanup, but the other 30 files should be removed to avoid scope creep.
 
-**Important:** The recommendations engine MUST be deleted because OpenAnchor is responsible for that. PyCostAudit should only calculate costs.
+**Important:** The recommendations engine MUST be deleted because OpenAnchor is responsible for that. OpenAnchor should only calculate costs.
 
 ---
 

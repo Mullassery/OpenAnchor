@@ -32,7 +32,7 @@ openanchor-core/
 └─ Cargo.toml
 ```
 
-**Reuses from PyCostAudit:**
+**Reuses from OpenAnchor:**
 - `cost_calculator.rs` - Real-time cost calculation
 - `pricing.rs` - Model pricing database
 - `provider_registry.rs` - Provider discovery

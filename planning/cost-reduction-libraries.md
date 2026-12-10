@@ -1,4 +1,4 @@
-# Cost Reduction Libraries & Practices Built into CostGuard
+# Cost Reduction Libraries & Practices Built into OpenAnchor
 
 ## Core Libraries to Integrate (All Default-On)
 
@@ -70,7 +70,7 @@
   - System prompt, instruction sets, cached chunks all cached
   - Happens transparently; users get savings without configuration
 
-**Pipeline (in CostGuard Middleware):**
+**Pipeline (in OpenAnchor Middleware):**
 ```
 1. Identify static blocks (system prompt, instructions, context)
 2. Mark for prompt caching (cache_control)
@@ -107,7 +107,7 @@
   - 70-90% reduction per tool result
   - **Implementation:** Post-tool-call hook with extractive summarization
 
-**Pipeline (in CostGuard Middleware):**
+**Pipeline (in OpenAnchor Middleware):**
 ```
 1. Inject Caveman constraint into system prompt
 2. On agent response: measure output tokens
@@ -153,7 +153,7 @@
   - vs single prompt: 2000+ tokens
   - **Cost Impact:** 40-60% system prompt reduction
 
-**Pipeline (in CostGuard Middleware):**
+**Pipeline (in OpenAnchor Middleware):**
 ```
 1. Classify task into mode (Code/Architect/Debug/Review/Test-Gen)
 2. Route to mode-specific model (cheap for simple, expensive for complex)
@@ -186,7 +186,7 @@
   - 70-90% token reduction on tool outputs
   - **Implementation:** Use cheaper model (Haiku) to generate summaries
 
-**Pipeline (in CostGuard Middleware):**
+**Pipeline (in OpenAnchor Middleware):**
 ```
 1. Track cumulative context tokens
 2. At threshold (8K default): trigger compression
@@ -211,7 +211,7 @@
   - Integrate with file system: apply diffs incrementally
   - **Implementation:** Post-process model output into diff format
 
-**Pipeline (in CostGuard Middleware):**
+**Pipeline (in OpenAnchor Middleware):**
 ```
 1. Track original file state
 2. On model output: diff against original

@@ -259,10 +259,10 @@ Python SDK auto-patches all LLM imports on load.
 
 ### What OpenAnchor **References** (No Code Duplication)
 
-**PyCostAudit-Multi** (cost calculation):
-- Uses PyCostAudit's Rust cost core for accurate token/cost tracking
+**OpenAnchor-Multi** (cost calculation):
+- Uses OpenAnchor's Rust cost core for accurate token/cost tracking
 - Leverages multi-API support (20+ cloud providers, 10+ open-source APIs)
-- Dependency: `from pycostaudit_multi import CostCalculator`
+- Dependency: `from openanchor_multi import CostCalculator`
 
 **PyVectorHound** (quality validation, v0.2+):
 - Optional integration for advanced quality checks
@@ -279,10 +279,10 @@ Python SDK auto-patches all LLM imports on load.
 ```
 OpenAnchor (Middleware)
 ├─ Rust Core (request/response interception)
-│  └─ Calls PyCostAudit's Rust core for cost calculation
+│  └─ Calls OpenAnchor's Rust core for cost calculation
 ├─ Python SDK
 │  ├─ Wraps any LLM
-│  ├─ Calls PyCostAudit-Multi for cost tracking
+│  ├─ Calls OpenAnchor-Multi for cost tracking
 │  └─ Optionally calls PyVectorHound for quality validation
 └─ Optimizations
    ├─ DocIngest (owned)
@@ -350,7 +350,7 @@ Cursor ($2.6B ARR, $60B backing, 500K+ paid users) will eventually add cost opti
 - Value: LangChain users add OpenAnchor for savings visibility
 
 **Why OpenAnchor Wins (Temporarily):**
-1. ✅ **Built by the PyCostAudit team** (credibility on cost tracking)
+1. ✅ **Built by the OpenAnchor team** (credibility on cost tracking)
 2. ✅ **3-line integration** (zero friction)
 3. ✅ **Measured savings** (not theoretical)
 4. ✅ **Open-source** (transparency, community trust)
@@ -407,7 +407,7 @@ Cursor ($2.6B ARR, $60B backing, 500K+ paid users) will eventually add cost opti
 - [ ] PyPI release (pip install openanchor)
 - [ ] GitHub repository public
 - [ ] Blog post: "We built a cost optimizer for LLM agents"
-- [ ] PyCostAudit user email (you have audience)
+- [ ] OpenAnchor user email (you have audience)
 - [ ] HackerNews + Reddit /r/langchain
 
 ### Week 3+: v0.2 Planning
@@ -438,7 +438,7 @@ Cursor ($2.6B ARR, $60B backing, 500K+ paid users) will eventually add cost opti
 - 200+ PyPI downloads in week 1
 - 50+ GitHub stars
 - 10+ LangChain integration examples
-- 20-30 PyCostAudit users (your existing audience) adopt it
+- 20-30 OpenAnchor users (your existing audience) adopt it
 
 **Quality:**
 - Zero regressions shipped (A/B testing catches quality issues)
@@ -458,7 +458,7 @@ Cursor ($2.6B ARR, $60B backing, 500K+ paid users) will eventually add cost opti
 **Mitigation:** Move fast. Get to $1M ARR before Cursor copies. Then pivot to enterprise cost platform (RBAC, governance, compliance).
 
 **Risk:** LangChain adoption is slow; hard to get traction
-**Mitigation:** Launch to PyCostAudit users first (you have audience). Prove ROI. Then expand to LangChain ecosystem.
+**Mitigation:** Launch to OpenAnchor users first (you have audience). Prove ROI. Then expand to LangChain ecosystem.
 
 **Risk:** Some optimizations degrade quality for certain tasks
 **Mitigation:** A/B test all optimizations (10% of traffic). Auto-disable if quality <95%. Log everything.
@@ -480,11 +480,11 @@ Cursor ($2.6B ARR, $60B backing, 500K+ paid users) will eventually add cost opti
 
 Not a billion-dollar platform. Not a Cursor competitor. Not a replacement for LangChain.
 
-**It's a Python library that wraps your LLM, optimizes requests, and tracks costs using PyCostAudit-Multi.**
+**It's a Python library that wraps your LLM, optimizes requests, and tracks costs using OpenAnchor-Multi.**
 
 ### What Makes It Work
 
-1. **Leverages PyCostAudit's cost calculation** (your existing, proven logic)
+1. **Leverages OpenAnchor's cost calculation** (your existing, proven logic)
 2. **Adds request/response interception** (new, OpenAnchor-owned)
 3. **Applies 5 optimizations** (owned + referenced from your ecosystem)
 4. **Provides visibility** (cost meter + what was saved)
@@ -493,11 +493,11 @@ Not a billion-dollar platform. Not a Cursor competitor. Not a replacement for La
 
 **Week 1-2:** Ship core product
 - Rust interception + 5 optimizers
-- Python SDK that references PyCostAudit-Multi
+- Python SDK that references OpenAnchor-Multi
 - LangChain integration
 - PyPI launch
 
-**Week 2:** Launch to PyPI + PyCostAudit users (your existing audience)
+**Week 2:** Launch to PyPI + OpenAnchor users (your existing audience)
 
 **Month 1+:** Grow adoption, prove ROI (15-30% savings validation)
 

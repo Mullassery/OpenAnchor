@@ -47,7 +47,7 @@ Build Rust Core → Publish SDKs → Integrate everywhere → Users never switch
 4. **Quality Guardian** — A/B test each optimization
 5. **CostMeter** — Real-time cost tracking
 
-**Reuses from PyCostAudit:**
+**Reuses from OpenAnchor:**
 - Cost calculation (pricing.rs)
 - Provider registry (20+ cloud + 10+ open-source)
 - Storage (SQLite for audit logs)
@@ -84,18 +84,18 @@ Build Rust Core → Publish SDKs → Integrate everywhere → Users never switch
 
 ## Development Timeline
 
-### Week 0: Foundation (PyCostAudit Rewrite)
+### Week 0: Foundation (OpenAnchor Rewrite)
 **Goal:** Multi-API support for cost tracking
 
 **Tasks:**
-- [ ] Fork PyCostAudit as PyCostAudit-Multi
+- [ ] Fork OpenAnchor as OpenAnchor-Multi
 - [ ] Add 20+ cloud provider support (OpenAI, Anthropic, Google, Mistral, DeepSeek, etc)
 - [ ] Add 10+ open-source API providers (Groq, DeepInfra, Together, Fireworks, etc)
 - [ ] Real-time pricing crawler (daily updates)
 - [ ] Provider registry with quality/speed metrics
 - [ ] Model benchmarking framework
 
-**Output:** `pycostaudit-multi` package on PyPI (v0.1)
+**Output:** `openanchor-multi` package on PyPI (v0.1)
 
 ---
 
@@ -112,7 +112,7 @@ Build Rust Core → Publish SDKs → Integrate everywhere → Users never switch
 - [ ] ModelRouter (task complexity → cheapest model)
 - [ ] Quality guardian (A/B testing framework)
 - [ ] CostMeter (real-time cost tracking)
-- [ ] Reuse from PyCostAudit: cost_calculator, pricing, storage
+- [ ] Reuse from OpenAnchor: cost_calculator, pricing, storage
 
 **Benchmarks to hit:**
 - DocIngest: 60-80% token reduction on PDFs
@@ -269,7 +269,7 @@ Build Rust Core → Publish SDKs → Integrate everywhere → Users never switch
 - Cost interception latency critical
 - FFI to Python/Node for SDK layers
 - Streaming support without buffering
-- Reuse PyCostAudit's cost calculation
+- Reuse OpenAnchor's cost calculation
 
 **Why multi-provider support?**
 - LLM market has 625x price variance
@@ -298,10 +298,10 @@ Build Rust Core → Publish SDKs → Integrate everywhere → Users never switch
 ## Ready to Build?
 
 **Week 0 starts immediately:**
-1. Rewrite PyCostAudit as PyCostAudit-Multi (multi-API)
+1. Rewrite OpenAnchor as OpenAnchor-Multi (multi-API)
 2. Set up Rust project skeleton
 3. Start task classifier + spike detector
-4. Integrate pricing from PyCostAudit
+4. Integrate pricing from OpenAnchor
 
 **Week 1:** Core optimizations (DocIngest, LazyMCP, SkillLoader)
 **Week 2:** SDKs + Model Intelligence

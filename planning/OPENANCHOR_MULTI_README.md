@@ -1,10 +1,10 @@
-# PyCostAudit-Multi: Real-Time Cost Tracking Across All LLM APIs
+# OpenAnchor-Multi: Real-Time Cost Tracking Across All LLM APIs
 
-[![PyPI version](https://badge.fury.io/py/pycostaudit-multi.svg)](https://pypi.org/project/pycostaudit-multi/)
+[![PyPI version](https://badge.fury.io/py/openanchor.svg)](https://pypi.org/project/openanchor/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.9+](https://badge.fury.io/py/pycostaudit-multi.svg)](https://www.python.org/downloads/)
+[![Python 3.9+](https://badge.fury.io/py/openanchor.svg)](https://www.python.org/downloads/)
 
-**PyCostAudit-Multi** tracks LLM costs across 20+ cloud providers and 10+ open-source APIs in real-time. It's the cost calculation core that powers [OpenAnchor](../openanchor) and your multi-model LLM teams.
+**OpenAnchor-Multi** tracks LLM costs across 20+ cloud providers and 10+ open-source APIs in real-time. It's the cost calculation core that powers [OpenAnchor](../openanchor) and your multi-model LLM teams.
 
 ---
 
@@ -27,14 +27,14 @@ You don't know:
 - How much could you save by switching Llama 70B from Groq ($0.59/M) to DeepInfra ($0.23/M)?
 - Which optimizations actually reduced costs?
 
-**PyCostAudit-Multi answers all of these with unified, real-time cost tracking.**
+**OpenAnchor-Multi answers all of these with unified, real-time cost tracking.**
 
 ---
 
 ## The Solution
 
 ```python
-from pycostaudit_multi import CostCalculator, CostTracker
+from openanchor_multi import CostCalculator, CostTracker
 
 # Track costs for any LLM API
 tracker = CostTracker()
@@ -58,7 +58,7 @@ report = tracker.report(period="today")
 # }
 
 # Compare providers
-from pycostaudit_multi import ProviderComparison
+from openanchor_multi import ProviderComparison
 
 comparison = ProviderComparison()
 result = comparison.same_model_different_providers("llama-70b")
@@ -133,7 +133,7 @@ recommendation = comparison.recommend(
 
 ### 5. Real-Time Pricing Updates
 ```python
-# PyCostAudit-Multi updates provider pricing daily
+# OpenAnchor-Multi updates provider pricing daily
 # Pricing is always current (within 4 hours of provider changes)
 
 # Get alerted on price changes
@@ -161,9 +161,9 @@ result = validator.compare_calculated_vs_actual(
 ## Installation
 
 ```bash
-pip install pycostaudit-multi
+pip install openanchor-multi
 # or with uv (faster)
-uv pip install pycostaudit-multi
+uv pip install openanchor-multi
 ```
 
 ### Requirements
@@ -177,10 +177,10 @@ uv pip install pycostaudit-multi
 ### 1. Standalone Usage (Cost Analytics)
 
 ```python
-from pycostaudit_multi import CostTracker
+from openanchor_multi import CostTracker
 
 # Initialize tracker
-tracker = CostTracker(db_path="~/.pycostaudit/costs.db")
+tracker = CostTracker(db_path="~/.openanchor/costs.db")
 
 # Track operations throughout your application
 for operation in operations:
@@ -208,7 +208,7 @@ for rec in recs:
 ### 2. Library Usage (For OpenAnchor & Other Tools)
 
 ```python
-from pycostaudit_multi import CostCalculator
+from openanchor_multi import CostCalculator
 
 # Use as library for cost calculation
 calculator = CostCalculator()
@@ -224,7 +224,7 @@ cost = calculate_llm_cost("anthropic", "claude-3-5-sonnet", 1000, 250)
 ### 3. Multi-API Comparison
 
 ```python
-from pycostaudit_multi import ProviderComparison
+from openanchor_multi import ProviderComparison
 
 comparison = ProviderComparison()
 
@@ -285,7 +285,7 @@ result = calculator.calculate_with_metadata(
 ### CostTracker
 
 ```python
-tracker = CostTracker(db_path="~/.pycostaudit/costs.db")
+tracker = CostTracker(db_path="~/.openanchor/costs.db")
 
 # Track operation
 tracker.track(
@@ -347,14 +347,14 @@ result = comparison.optimize(
 
 ## Dashboard
 
-PyCostAudit-Multi includes an optional web dashboard:
+OpenAnchor-Multi includes an optional web dashboard:
 
 ```bash
 # Terminal 1: Start backend
-pycostaudit-multi serve --port 8000
+openanchor-multi serve --port 8000
 
 # Terminal 2: Start frontend
-pycostaudit-multi dashboard --port 3000
+openanchor-multi dashboard --port 3000
 ```
 
 Visit `http://localhost:3000`:
@@ -369,7 +369,7 @@ Visit `http://localhost:3000`:
 
 ### Rust Core (High-Performance)
 ```
-pycostaudit-core/
+openanchor-core/
 ├─ cost_calculator.rs    — Unified cost calculation
 ├─ pricing.rs            — Provider pricing database
 ├─ provider_registry.rs  — 20+ provider definitions
@@ -384,7 +384,7 @@ pycostaudit-core/
 
 ### Python Layer (Easy-to-Use)
 ```
-pycostaudit_multi/
+openanchor_multi/
 ├─ cost_calculator.py    — Public API
 ├─ cost_tracker.py       — Operation tracking
 ├─ provider_comparison.py — Provider comparisons
@@ -401,11 +401,11 @@ pycostaudit_multi/
 
 ## OpenAnchor Integration
 
-[OpenAnchor](../openanchor) uses PyCostAudit-Multi as its cost calculation core:
+[OpenAnchor](../openanchor) uses OpenAnchor-Multi as its cost calculation core:
 
 ```python
-# OpenAnchor calls PyCostAudit-Multi for every LLM call
-from pycostaudit_multi import CostCalculator
+# OpenAnchor calls OpenAnchor-Multi for every LLM call
+from openanchor_multi import CostCalculator
 
 class CostOptimizer:
     def __init__(self):
@@ -462,7 +462,7 @@ class CostOptimizer:
 
 ## Pricing
 
-**PyCostAudit-Multi is free and open-source (MIT license).**
+**OpenAnchor-Multi is free and open-source (MIT license).**
 
 Tracked costs are calculated based on official provider pricing:
 - Updated daily from provider sources
@@ -486,17 +486,17 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for details.
 
 ## FAQ
 
-**Q: Does PyCostAudit-Multi use my API keys?**
+**Q: Does OpenAnchor-Multi use my API keys?**
 A: No. It only tracks costs based on tokens used. No API calls are made.
 
 **Q: How accurate is the cost calculation?**
 A: ±1% of actual API bills. We validate weekly against real usage.
 
 **Q: Can I use this with my own LLM setup?**
-A: Yes, if you provide token counts, PyCostAudit-Multi calculates costs.
+A: Yes, if you provide token counts, OpenAnchor-Multi calculates costs.
 
 **Q: Does this work with OpenAnchor?**
-A: Yes, OpenAnchor uses PyCostAudit-Multi for cost calculation.
+A: Yes, OpenAnchor uses OpenAnchor-Multi for cost calculation.
 
 **Q: What about privacy?**
 A: All data stays local (SQLite). No cloud sync unless you export.
@@ -539,10 +539,10 @@ MIT License. See [LICENSE](../LICENSE) for details.
 
 ## Support
 
-- **GitHub Issues:** [Report bugs](../PyCostAudit/issues)
-- **Discussions:** [Ask questions](../PyCostAudit/discussions)
+- **GitHub Issues:** [Report bugs](../OpenAnchor/issues)
+- **Discussions:** [Ask questions](../OpenAnchor/discussions)
 - **Email:** mullassery@gmail.com
 
 ---
 
-**PyCostAudit-Multi: Know your LLM costs. Across all APIs. In real-time.**
+**OpenAnchor-Multi: Know your LLM costs. Across all APIs. In real-time.**

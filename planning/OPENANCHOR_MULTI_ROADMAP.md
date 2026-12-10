@@ -1,17 +1,17 @@
-# PyCostAudit-Multi: Roadmap & Evolution
+# OpenAnchor-Multi: Roadmap & Evolution
 
-**PyCostAudit-Multi** is the cost tracking core that powers OpenAnchor and serves teams optimizing LLM spend across multiple APIs.
+**OpenAnchor-Multi** is the cost tracking core that powers OpenAnchor and serves teams optimizing LLM spend across multiple APIs.
 
 ---
 
-## Context: Why PyCostAudit is Evolving
+## Context: Why OpenAnchor is Evolving
 
-### Original PyCostAudit (v0.4)
+### Original OpenAnchor (v0.4)
 - **Scope:** Claude Code cost tracking
 - **Role:** Standalone tool for audit + forecasting
 - **Users:** Individual Claude Code users
 
-### New PyCostAudit-Multi
+### New OpenAnchor-Multi
 - **Scope:** Multi-API cost tracking (20+ cloud, 10+ open-source)
 - **Role:** 
   - Standalone tool for cost analytics
@@ -63,19 +63,19 @@
   - Track quality/speed tradeoffs (quantization, latency)
 
 **Deliverables:**
-- [ ] `pycostaudit.providers` module with registry
-- [ ] `pycostaudit.pricing` with multi-API support
-- [ ] `pycostaudit.comparison` engine
+- [ ] `openanchor.providers` module with registry
+- [ ] `openanchor.pricing` with multi-API support
+- [ ] `openanchor.comparison` engine
 - [ ] Pricing update mechanism (runs daily)
 
 ### Phase 2: OpenAnchor Integration (Library Mode)
 
-**Goal:** Make PyCostAudit-Multi the cost core that OpenAnchor calls
+**Goal:** Make OpenAnchor-Multi the cost core that OpenAnchor calls
 
 **Tasks:**
 - [ ] Expose cost calculation as library API
   ```python
-  from pycostaudit_multi import CostCalculator
+  from openanchor_multi import CostCalculator
   
   calc = CostCalculator()
   cost = calc.calculate(
@@ -88,7 +88,7 @@
 
 - [ ] Token accounting (track per-operation)
   ```python
-  from pycostaudit_multi import CostTracker
+  from openanchor_multi import CostTracker
   
   tracker = CostTracker()
   operation = tracker.track(
@@ -120,7 +120,7 @@
 - [ ] `CostCalculator` class (library API)
 - [ ] `CostTracker` class (tracking + aggregation)
 - [ ] OpenAnchor integration tests
-- [ ] Documentation: "Using PyCostAudit-Multi with OpenAnchor"
+- [ ] Documentation: "Using OpenAnchor-Multi with OpenAnchor"
 
 ### Phase 3: Dashboard Updates
 
@@ -227,11 +227,11 @@
 
 **Features:**
 ```bash
-pycostaudit-multi today                           # Today's costs
-pycostaudit-multi by-provider --period week       # Week's costs by provider
-pycostaudit-multi compare --models "claude-3.5-sonnet" "gpt-4o"  # Compare models
-pycostaudit-multi recommend --task "document-qa"  # Get recommendations
-pycostaudit-multi export --format json --period month  # Export for BI
+openanchor-multi today                           # Today's costs
+openanchor-multi by-provider --period week       # Week's costs by provider
+openanchor-multi compare --models "claude-3.5-sonnet" "gpt-4o"  # Compare models
+openanchor-multi recommend --task "document-qa"  # Get recommendations
+openanchor-multi export --format json --period month  # Export for BI
 ```
 
 ---
@@ -240,7 +240,7 @@ pycostaudit-multi export --format json --period month  # Export for BI
 
 ### Current (v0.4): Claude-Only
 ```
-PyCostAudit
+OpenAnchor
 ├─ Rust Core
 │  ├─ cost_tracker.rs (Claude operations)
 │  ├─ pricing.rs (Claude pricing)
@@ -255,7 +255,7 @@ PyCostAudit
 
 ### New (v0.5+): Multi-API
 ```
-PyCostAudit-Multi
+OpenAnchor-Multi
 ├─ Rust Core
 │  ├─ cost_tracker.rs (any provider/model)
 │  ├─ pricing.rs (20+ providers, daily updates)
@@ -291,15 +291,15 @@ PyCostAudit-Multi
 
 ## Dependency: OpenAnchor
 
-OpenAnchor (the new middleware product) **depends on** PyCostAudit-Multi's cost calculation core.
+OpenAnchor (the new middleware product) **depends on** OpenAnchor-Multi's cost calculation core.
 
 **How it works:**
 1. OpenAnchor intercepts LLM calls
-2. For each call: `cost = pycostaudit_multi.calculate(provider, model, tokens)`
-3. PyCostAudit-Multi returns: cost + metadata
+2. For each call: `cost = openanchor_multi.calculate(provider, model, tokens)`
+3. OpenAnchor-Multi returns: cost + metadata
 4. OpenAnchor reports savings to user
 
-**Critical:** PyCostAudit-Multi MUST be stable and accurate for OpenAnchor to succeed.
+**Critical:** OpenAnchor-Multi MUST be stable and accurate for OpenAnchor to succeed.
 
 **SLA for OpenAnchor:**
 - Cost calculation accuracy: ±1% of actual API bills
@@ -341,14 +341,14 @@ OpenAnchor (the new middleware product) **depends on** PyCostAudit-Multi's cost 
 **Risk:** Too many providers, hard to maintain
 **Mitigation:** Start with top 10 providers, expand gradually based on user demand
 
-**Risk:** OpenAnchor succeeds but PyCostAudit-Multi remains niche
-**Mitigation:** PyCostAudit-Multi becomes the industry standard for multi-API cost tracking
+**Risk:** OpenAnchor succeeds but OpenAnchor-Multi remains niche
+**Mitigation:** OpenAnchor-Multi becomes the industry standard for multi-API cost tracking
 
 ---
 
 ## Conclusion
 
-**PyCostAudit-Multi is the cost tracking foundation for the entire OpenAnchor ecosystem.**
+**OpenAnchor-Multi is the cost tracking foundation for the entire OpenAnchor ecosystem.**
 
 From a standalone audit tool, it evolves into a critical piece of infrastructure:
 - OpenAnchor references it for accurate cost calculation

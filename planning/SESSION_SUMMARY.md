@@ -4,7 +4,7 @@
 
 ### Documents Created (5 Comprehensive Files)
 
-1. **COSTGUARD_PRODUCT_VISION.md** (20+ pages)
+1. **OPENANCHOR_PRODUCT_VISION_ORIGINAL.md** (20+ pages)
    - Problem statement with market analysis
    - Product vision & north star
    - High-level architecture with diagrams
@@ -17,12 +17,12 @@
    - Market sizing & go-to-market strategy
    - Timeline
 
-2. **costguard-refined-strategy.md**
-   - Built on PyCostAudit research insights
+2. **openanchor-refined-strategy.md**
+   - Built on OpenAnchor research insights
    - Architectural decision: Skills externally called, not in context
    - MCP as primary cost driver (45-70% savings opportunity)
    - Rust backend rationale
-   - Reuse from PyCostAudit core
+   - Reuse from OpenAnchor core
    - MVP scope (v0.1 priorities)
 
 3. **cost-reduction-libraries.md**
@@ -86,7 +86,7 @@ OpenAnchor: $18/day ← Full capabilities + automatic cost optimization (60% che
 - Quality guardian (A/B test each optimization)
 - CostMeter (real-time cost attribution)
 
-**Reuse from PyCostAudit:**
+**Reuse from OpenAnchor:**
 - cost_calculator.rs (real-time cost tracking)
 - pricing.rs (model pricing database)
 - recommender.rs (optimization suggestions)
@@ -113,7 +113,7 @@ All optimizations are **regression-tested** before shipping:
 
 High-spend segment (target): ~200K users
 ├─ Current spend: $40-100/month per user
-├─ CostGuard opportunity: 60% savings = $24-60/month saved
+├─ OpenAnchor opportunity: 60% savings = $24-60/month saved
 ├─ Total addressable: $240-350M/year in savings
 
 Revenue model:
@@ -125,7 +125,7 @@ Revenue model:
 
 ### Competitive Positioning
 
-| Framework | Strength | CostGuard vs |
+| Framework | Strength | OpenAnchor vs |
 |-----------|----------|--------------|
 | OpenClaw | Breadth, 24/7 | ✅ Same features + 60% cheaper |
 | Hermes | Self-improving | ✅ Same features + 60% cheaper |
@@ -150,9 +150,9 @@ Revenue model:
 
 **Python SDK:**
 ```python
-from costguard import CostGuardRuntime
+from openanchor import OpenAnchorRuntime
 
-guard = CostGuardRuntime(model="claude-3-5-sonnet")
+guard = OpenAnchorRuntime(model="claude-3-5-sonnet")
 response = await guard.run_task("Review this PDF for compliance")
 print(guard.cost_meter.report())
 # Output: "Saved $0.28 (62%): LazyMCP -8.5K, DocIngest -20K, SkillLoader -12K"
@@ -172,15 +172,15 @@ Similar interface via NAPI bridge
 
 ### Architecture Files Ready for Dev Team
 
-✅ **COSTGUARD_PRODUCT_VISION.md** - Complete product spec with diagrams
+✅ **OPENANCHOR_PRODUCT_VISION_ORIGINAL.md** - Complete product spec with diagrams
 ✅ **bright-riding-shannon.md** - Technical architecture + module specs
 ✅ **cost-reduction-libraries.md** - Implementation details for each optimizer
-✅ **costguard-refined-strategy.md** - Why Rust, how to reuse PyCostAudit
+✅ **openanchor-refined-strategy.md** - Why Rust, how to reuse OpenAnchor
 
 ### Files Generated
 
-- `COSTGUARD_PRODUCT_VISION.md` (local planning note, not in this repo)
-- `costguard-refined-strategy.md` (local planning note, not in this repo)
+- `OPENANCHOR_PRODUCT_VISION_ORIGINAL.md` (local planning note, not in this repo)
+- `openanchor-refined-strategy.md` (local planning note, not in this repo)
 - `cost-reduction-libraries.md` (local planning note, not in this repo)
 - `bright-riding-shannon.md` (local planning note, not in this repo)
 - `NAMING_OPTIONS.md` (local planning note, not in this repo)
@@ -201,13 +201,13 @@ Similar interface via NAPI bridge
 
 3. **Initialize Rust project:**
    ```bash
-   cargo new --lib costguard-rust
+   cargo new --lib openanchor-rust
    cargo add tokio serde pyo3 # Core deps
    ```
 
 4. **Structure:**
    ```
-   costguard-rust/
+   openanchor-rust/
    ├─ Cargo.toml
    ├─ src/
    │  ├─ lib.rs (PyO3 exports)
@@ -216,7 +216,7 @@ Similar interface via NAPI bridge
    │  ├─ spike_detectors/
    │  ├─ optimizers/
    │  ├─ quality_guardian.rs
-   │  └─ cost_meter.rs (import from PyCostAudit)
+   │  └─ cost_meter.rs (import from OpenAnchor)
    ├─ benches/ (latency testing <10ms target)
    └─ tests/
    ```
@@ -240,8 +240,8 @@ Similar interface via NAPI bridge
 
 ## Key Decisions Made
 
-✅ **Direct competition model** - CostGuard IS an agent framework, not a layer on top
-✅ **Rust backend** - Performance-critical, reuse PyCostAudit core
+✅ **Direct competition model** - OpenAnchor IS an agent framework, not a layer on top
+✅ **Rust backend** - Performance-critical, reuse OpenAnchor core
 ✅ **Open-source v1** - MIT license, GitHub-first
 ✅ **MCP as primary target** - 46-70% savings, solves biggest pain
 ✅ **Skills externally called** - Not in context, reduces bloat 60-80%
@@ -261,8 +261,8 @@ Similar interface via NAPI bridge
 
 ## Contacts & Resources
 
-**PyCostAudit foundation:**
-- Location: `PyCostAudit/`
+**OpenAnchor foundation:**
+- Location: `OpenAnchor/`
 - Reusable core: `src/cost_tracker.rs`, `src/pricing.rs`, `src/recommender.rs`
 - License: MIT (compatible)
 
@@ -278,10 +278,10 @@ Similar interface via NAPI bridge
 
 This is a **massive market opportunity** - $350M+ addressable market - and nobody is solving the cost problem systematically. 
 
-By building CostGuard with automatic cost optimization as a first-class feature (not an afterthought), you're creating:
+By building OpenAnchor with automatic cost optimization as a first-class feature (not an afterthought), you're creating:
 1. A **genuinely better product** than existing frameworks
 2. A **clear pricing advantage** (60% cheaper)
-3. A **defensible moat** (PyCostAudit gives you the research, cost data, optimization techniques)
+3. A **defensible moat** (OpenAnchor gives you the research, cost data, optimization techniques)
 4. A **fast path to profitability** (enterprise segment will pay for it)
 
 **Ready to start the Rust implementation?**

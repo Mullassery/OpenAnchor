@@ -28,7 +28,7 @@
             ▼                             ▼
 ┌─────────────────────────────┐  ┌──────────────────────────────┐
 │ Layer 2a: Cost Intelligence │  │ Layer 2b: Retrieval Auditing │
-│ (PyCostAudit Integration)   │  │ (PyVectorHound Integration)  │
+│ (OpenAnchor Integration)   │  │ (PyVectorHound Integration)  │
 │                             │  │                              │
 │ ├─ Real-time cost calc      │  │ ├─ Component isolation       │
 │ ├─ Pricing database         │  │ ├─ Root cause analysis       │
@@ -62,7 +62,7 @@
 
 ## Detailed Integrations
 
-### Layer 2a: PyCostAudit Integration
+### Layer 2a: OpenAnchor Integration
 
 **What:** Real-time cost calculation and attribution
 
@@ -70,14 +70,14 @@
 ```
 openanchor-rust/
 ├─ src/
-│  ├─ cost_calculator.rs (REUSE from PyCostAudit)
-│  ├─ pricing.rs (REUSE from PyCostAudit)
-│  ├─ recommender.rs (REUSE from PyCostAudit)
+│  ├─ cost_calculator.rs (REUSE from OpenAnchor)
+│  ├─ pricing.rs (REUSE from OpenAnchor)
+│  ├─ recommender.rs (REUSE from OpenAnchor)
 │  └─ ...
 
 Cargo.toml:
 [dependencies]
-pycostaudit = { path = "../PyCostAudit/crates/cost-reporter" }
+openanchor = { path = "../OpenAnchor/crates/cost-reporter" }
 ```
 
 **Capabilities:**
@@ -89,7 +89,7 @@ pycostaudit = { path = "../PyCostAudit/crates/cost-reporter" }
 
 **Python Wrapper:**
 ```python
-from pycostaudit import CostCalculator, PricingDB
+from openanchor import CostCalculator, PricingDB
 
 calc = CostCalculator(db_path="~/.openanchor/costs.db")
 cost = calc.calculate_operation(
@@ -437,7 +437,7 @@ OpenAnchor Unified Backend (Rust Core)
 │  ├─ Tab 1: Chainlit (port 8001) ← Quick Answers (Interactive)
 │  └─ Tab 2: Deep Agents (port 8002) ← Autonomous Work (Hands-Off)
 ├─ Shared Cost Meter Dashboard
-└─ Real-time Cost Tracking (PyCostAudit)
+└─ Real-time Cost Tracking (OpenAnchor)
 ```
 
 **User Personas & Tab Choice:**
@@ -489,7 +489,7 @@ Compute:
 └─ Node.js SDKs (JavaScript support)
 
 Cost Intelligence:
-├─ PyCostAudit (real-time tracking)
+├─ OpenAnchor (real-time tracking)
 ├─ Your Rust core (cost calculation)
 └─ SQLite (historical storage)
 
@@ -527,7 +527,7 @@ openanchor/
 │  ├─ src/
 │  ├─ Cargo.toml
 │  └─ Cargo.lock
-├─ pycostaudit/ (Git submodule or copy)
+├─ openanchor/ (Git submodule or copy)
 │  ├─ crates/cost-reporter/ (Rust core)
 │  └─ python/ (Python wrapper)
 ├─ pyvectorhound/ (Git submodule or copy)
@@ -535,7 +535,7 @@ openanchor/
 │  └─ pyvectorhound/ (Python wrapper)
 └─ openanchor-python/
    └─ src/openanchor/
-       ├─ cost_calculator.py (wraps PyCostAudit)
+       ├─ cost_calculator.py (wraps OpenAnchor)
        └─ retrieval_auditor.py (wraps PyVectorHound)
 ```
 
@@ -543,15 +543,15 @@ openanchor/
 ```python
 # User's code
 from openanchor import OpenAnchorRuntime
-from openanchor.integrations import PyCostAuditConnector, PyvectorhoundConnector
+from openanchor.integrations import OpenAnchorConnector, PyVectorHoundConnector
 
 guard = OpenAnchorRuntime(
-    cost_tracker=PyCostAuditConnector(),
-    rag_auditor=PyvectorhoundConnector()
+    cost_tracker=OpenAnchorConnector(),
+    rag_auditor=PyVectorHoundConnector()
 )
 
 response = await guard.run_task("Analyze this PDF")
-print(guard.cost_meter.report())  # Via PyCostAudit
+print(guard.cost_meter.report())  # Via OpenAnchor
 print(guard.retrieval_audit.report())  # Via PyVectorHound
 ```
 
@@ -563,7 +563,7 @@ print(guard.retrieval_audit.report())  # Via PyVectorHound
 ✅ **Privacy first** — All data stays local (optional cloud)
 ✅ **Cost transparent** — You own all cost data
 ✅ **Community-driven** — Every component is OSS
-✅ **Leverages your work** — PyCostAudit + PyVectorHound are core
+✅ **Leverages your work** — OpenAnchor + PyVectorHound are core
 ✅ **Modular** — Swap components without rewriting
 ✅ **Production-ready** — All tools battle-tested
 
@@ -571,10 +571,10 @@ print(guard.retrieval_audit.report())  # Via PyVectorHound
 
 ## Roadmap: Integration Phases
 
-**Phase 1 (v0.1):** PyCostAudit core
+**Phase 1 (v0.1):** OpenAnchor core
 - ✅ Copy cost-reporter.rs into openanchor-rust
 - ✅ Wire up cost tracking in runtime
-- ✅ CostMeter reports via PyCostAudit data
+- ✅ CostMeter reports via OpenAnchor data
 
 **Phase 2 (v0.2):** PyVectorHound integration
 - ✅ Copy src/ into openanchor-rust
@@ -609,7 +609,7 @@ openanchor-mono/
 │  │  │  └─ vector_db/  (Qdrant, Chroma, etc.)
 │  │  └─ Cargo.toml
 │  │
-│  ├─ cost-reporter/ (from PyCostAudit)
+│  ├─ cost-reporter/ (from OpenAnchor)
 │  │  ├─ src/
 │  │  │  ├─ cost_tracker.rs
 │  │  │  ├─ pricing.rs
@@ -627,7 +627,7 @@ openanchor-mono/
 │  │  ├─ __init__.py
 │  │  ├─ runtime.py
 │  │  ├─ integrations/
-│  │  │  ├─ pycostaudit.py
+│  │  │  ├─ openanchor.py
 │  │  │  └─ pyvectorhound.py
 │  │  └─ cost_meter.py
 │  └─ pyproject.toml

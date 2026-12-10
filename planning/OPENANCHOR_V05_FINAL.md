@@ -1,4 +1,4 @@
-# PyCostAudit v0.5: Production Release - Cost Calculation Core
+# OpenAnchor v0.5: Production Release - Cost Calculation Core
 
 **Status:** ✅ COMPLETE & PUSHED TO GITHUB
 
@@ -70,15 +70,15 @@
 
 ```
 WRONG:
-PyCostAudit = Calculate costs + Recommend optimizations
+OpenAnchor = Calculate costs + Recommend optimizations
 
 CORRECT:
-PyCostAudit-Multi = Calculate costs only
-OpenAnchor = Recommend optimizations (using PyCostAudit-Multi)
+OpenAnchor-Multi = Calculate costs only
+OpenAnchor = Recommend optimizations (using OpenAnchor-Multi)
 ```
 
 This separation of concerns is **critical**:
-- PyCostAudit-Multi does ONE thing: Calculate LLM costs accurately
+- OpenAnchor-Multi does ONE thing: Calculate LLM costs accurately
 - OpenAnchor does recommendations: Which model is cheaper? Which provider? Should we optimize?
 - Each product has a single, clear responsibility
 
@@ -97,7 +97,7 @@ This separation of concerns is **critical**:
                  │ Uses
                  ↓
 ┌─────────────────────────────────────────────────────────────┐
-│ PyCostAudit-Multi v0.5 (Cost Calculation Core)             │
+│ OpenAnchor-Multi v0.5 (Cost Calculation Core)             │
 │ ├─ CostCalculator (calculate cost for any provider/model)  │
 │ ├─ CostDatabase (track operations + aggregate)            │
 │ ├─ PricingManager (provider pricing + daily updates)       │
@@ -111,7 +111,7 @@ This separation of concerns is **critical**:
 
 ### ✅ Core Functionality
 ```python
-from pycostaudit import CostCalculator, CostDatabase
+from openanchor import CostCalculator, CostDatabase
 
 # Calculate any cost
 calc = CostCalculator()
@@ -127,7 +127,7 @@ report = db.report(period="day")
 
 ### ✅ Safety Feature
 ```python
-from pycostaudit import set_budget_limit, BudgetPeriod
+from openanchor import set_budget_limit, BudgetPeriod
 
 set_budget_limit(max_spend=100.00, period=BudgetPeriod.DAILY)
 # Raises BudgetExceededError if exceeded
@@ -156,9 +156,9 @@ set_budget_limit(max_spend=100.00, period=BudgetPeriod.DAILY)
 
 ## Commit Details
 
-**Repository:** ../PyCostAudit
+**Repository:** ../OpenAnchor
 **Commit:** 848ef22
-**Message:** "PyCostAudit v0.5: Production cleanup - cost calculation core only"
+**Message:** "OpenAnchor v0.5: Production cleanup - cost calculation core only"
 
 **Stats:**
 - 51 files changed
@@ -169,13 +169,13 @@ set_budget_limit(max_spend=100.00, period=BudgetPeriod.DAILY)
 
 ## Integration with OpenAnchor
 
-PyCostAudit-Multi v0.5 is now the clean, focused cost calculation core that OpenAnchor depends on:
+OpenAnchor-Multi v0.5 is now the clean, focused cost calculation core that OpenAnchor depends on:
 
 ```python
-from pycostaudit_multi import CostCalculator
+from openanchor_multi import CostCalculator
 from openanchor import CostOptimizer
 
-# OpenAnchor uses PyCostAudit-Multi for cost tracking
+# OpenAnchor uses OpenAnchor-Multi for cost tracking
 optimizer = CostOptimizer()
 
 # When OpenAnchor optimizes LLM calls, it calls:
@@ -210,7 +210,7 @@ cost = CostCalculator().calculate(provider, model, input_tokens, output_tokens)
 
 ## Summary
 
-**PyCostAudit v0.5 is now:**
+**OpenAnchor v0.5 is now:**
 - ✅ Laser-focused (cost calculation only)
 - ✅ Production-ready (10 core files, well-tested)
 - ✅ Clean architecture (no scope creep)
@@ -226,8 +226,8 @@ Result: A product that does cost calculation better than anything else, and inte
 
 ## Files Pushed
 
-**GitHub:** ../PyCostAudit
+**GitHub:** ../OpenAnchor
 **Branch:** main
-**Latest Commit:** 848ef22 (PyCostAudit v0.5 cleanup)
+**Latest Commit:** 848ef22 (OpenAnchor v0.5 cleanup)
 
 Ready for PyPI release as v0.5.0.

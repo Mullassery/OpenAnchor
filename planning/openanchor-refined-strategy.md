@@ -1,6 +1,6 @@
-# CostGuard: Refined Product Strategy (Based on PyCostAudit Learnings)
+# OpenAnchor: Refined Product Strategy (Based on OpenAnchor Learnings)
 
-## Context from PyCostAudit
+## Context from OpenAnchor
 
 **Problem Identified:** Claude Code users see "$47/day" but don't know where it's spent:
 - 60% from file operations (PDF reads, RAG extraction)
@@ -8,13 +8,13 @@
 - 10% from long conversation context
 - 5% from model mismatch
 
-**Solution PyCostAudit provides:** Real-time cost attribution by operation type
+**Solution OpenAnchor provides:** Real-time cost attribution by operation type
 
-**What CostGuard adds:** Automatic cost-spike interception at runtime (not just tracking)
+**What OpenAnchor adds:** Automatic cost-spike interception at runtime (not just tracking)
 
 ---
 
-## The Real Cost Drivers (Per PyCostAudit Research)
+## The Real Cost Drivers (Per OpenAnchor Research)
 
 ### 1. **MCP Server Overhead** (HIGHEST PRIORITY) ⭐⭐⭐
 - **Cost:** 55,000 tokens before first message with 5 MCP servers connected
@@ -58,7 +58,7 @@
 ```
 User Prompt
     ↓
-[CostGuard Runtime]
+[OpenAnchor Runtime]
     ├─ Task Classifier: What kind of task? (code, doc review, pdf analysis, etc.)
     ├─ Spike Detector: Which cost patterns apply? (PDF? MCP? Long context?)
     ├─ Auto-Optimizer: Apply appropriate fixes
@@ -84,7 +84,7 @@ LLM API (with optimized input)
 ## MVP v0.1: Rust Backend + Python/Node SDKs
 
 ### Rust Core (High-Performance Cost Interception)
-**File:** `/costguard-rust/`
+**File:** `/openanchor-rust/`
 
 ```
 src/
@@ -97,7 +97,7 @@ src/
 │   ├─ skill_loader.rs        # External skill calling (not context)
 │   ├─ context_compressor.rs  # Rolling summarization
 │   ├─ model_router.rs        # Task complexity → cheapest model
-│   └─ cost_calculator.rs     # Real-time cost tracking (reuse PyCostAudit)
+│   └─ cost_calculator.rs     # Real-time cost tracking (reuse OpenAnchor)
 ├─ quality_guardian.rs # Regression testing on optimizations
 └─ cost_meter.rs       # Cost attribution per optimization
 ```
@@ -105,14 +105,14 @@ src/
 **Why Rust:**
 - Performance-critical: every prompt interception must be <10ms
 - Concurrency: handle multiple sessions in parallel
-- Reuse PyCostAudit core: `cost_calculator.rs` can import from PyCostAudit
+- Reuse OpenAnchor core: `cost_calculator.rs` can import from OpenAnchor
 
 ### Python SDK
 ```python
-from costguard import CostGuardRuntime, CostMeter
+from openanchor import OpenAnchorRuntime, CostMeter
 
 # Initialize
-guard = CostGuardRuntime(
+guard = OpenAnchorRuntime(
     model="claude-3-5-sonnet",
     mcp_servers=["github", "slack", "notion"],  # Lazy-load only relevant
     skills=["CodeReview", "TestGen", "SecurityAudit"],  # External call
@@ -123,7 +123,7 @@ guard = CostGuardRuntime(
 # Interception happens automatically
 response = guard.run_agent_task(
     task="Review this code for security issues",
-    context={"file": "src/auth.rs"}  # CostGuard auto-handles PDF extraction, etc.
+    context={"file": "src/auth.rs"}  # OpenAnchor auto-handles PDF extraction, etc.
 )
 
 # Check what was optimized
@@ -144,9 +144,9 @@ print(guard.cost_meter.report())
 
 ### Node.js SDK
 ```javascript
-const { CostGuardRuntime } = require("costguard");
+const { OpenAnchorRuntime } = require("openanchor");
 
-const guard = new CostGuardRuntime({
+const guard = new OpenAnchorRuntime({
   model: "claude-3-5-sonnet",
   mcpServers: ["github", "slack"],
   skills: ["CodeReview", "TestGen"],
@@ -164,9 +164,9 @@ console.log(guard.costMeter.report());
 
 ---
 
-## The Three Pillars of CostGuard
+## The Three Pillars of OpenAnchor
 
-### Pillar 1: Real-Time Cost Attribution (from PyCostAudit)
+### Pillar 1: Real-Time Cost Attribution (from OpenAnchor)
 - Track every operation's cost in real-time
 - Show breakdown by type (MCP, PDF, context, model, etc.)
 - CostMeter widget shows savings per optimization
@@ -186,7 +186,7 @@ console.log(guard.costMeter.report());
 
 ## Key Differences from Competitors
 
-| Feature | Claude Code | Deep Agents | Hermes | CostGuard |
+| Feature | Claude Code | Deep Agents | Hermes | OpenAnchor |
 |---------|-------------|------------|--------|-----------|
 | **Real-time cost attribution** | None | None | None | ✅ Per-operation breakdown |
 | **Automatic cost-spike interception** | None | Manual config | None | ✅ Auto-detect + fix |
@@ -223,7 +223,7 @@ console.log(guard.costMeter.report());
 
 **Tagline:** "Automatic cost optimization for AI agents. No config, 60% savings."
 
-**For Claude Code users:** "CostGuard pays for itself in 2 weeks."
+**For Claude Code users:** "OpenAnchor pays for itself in 2 weeks."
 
 **For enterprises:** "Reduce LLM spend from $50K/month to $18K/month without changing code."
 
@@ -233,15 +233,15 @@ console.log(guard.costMeter.report());
 
 ## Rust Backend Architecture Rationale
 
-**Why Rust for CostGuard (vs PyCostAudit's Rust):**
+**Why Rust for OpenAnchor (vs OpenAnchor's Rust):**
 
 1. **Interception latency critical:** Every prompt must be processed in <10ms
 2. **Streaming:** Handle multiple session streams in parallel (async Tokio)
 3. **Memory efficiency:** Chunk large PDFs, compress history, without GC pauses
-4. **FFI boundary:** Reuse PyCostAudit's Rust cost calculation via PyO3
+4. **FFI boundary:** Reuse OpenAnchor's Rust cost calculation via PyO3
 5. **Deployment:** Embed Rust runtime in Python/Node SDKs without subprocess overhead
 
-**Reuse from PyCostAudit:**
+**Reuse from OpenAnchor:**
 - `cost_tracker.rs` — Real-time cost calculation
 - `pricing.rs` — Model pricing database
 - `recommender.rs` — Optimization suggestions
@@ -262,21 +262,21 @@ console.log(guard.costMeter.report());
 **Adoption:**
 - 1K downloads in first month (target)
 - 100+ GitHub stars (quality signal)
-- Featured on PyCostAudit + AI agent communities
+- Featured on OpenAnchor + AI agent communities
 
 ---
 
-## Building on PyCostAudit
+## Building on OpenAnchor
 
-**CostGuard is NOT a replacement for PyCostAudit.**
+**OpenAnchor is NOT a replacement for OpenAnchor.**
 
 Instead:
-- **PyCostAudit:** Historical cost tracking & reporting (analytics)
-- **CostGuard:** Real-time cost interception & optimization (runtime)
+- **OpenAnchor:** Historical cost tracking & reporting (analytics)
+- **OpenAnchor:** Real-time cost interception & optimization (runtime)
 
 **Integration:**
-- CostGuard's cost calculations feed into PyCostAudit's reporting
-- Users can track both: actual spend (PyCostAudit) + what-ifs (CostGuard)
+- OpenAnchor's cost calculations feed into OpenAnchor's reporting
+- Users can track both: actual spend (OpenAnchor) + what-ifs (OpenAnchor)
 - Single Rust cost core shared between both
 
 ---
