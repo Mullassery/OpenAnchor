@@ -257,6 +257,7 @@ OpenAnchor is one of ten tools in the [LLM Tooling & Intelligence](https://githu
 **Does not own** (and who does)
 
 - Prices and token counts: [PyTokenCalc](https://github.com/Mullassery/PyTokenCalc)
+- PII detection and redaction: [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore)
 - Choosing a model or blocking a call: [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager)
 - Response caching: [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager)
 - Per-run debugging traces: [PyAgentHound](https://github.com/Mullassery/PyAgentHound)
@@ -264,6 +265,7 @@ OpenAnchor is one of ten tools in the [LLM Tooling & Intelligence](https://githu
 **Overlaps still in the code** (to be handed to the owner)
 
 - `semantic_cache.py`: response caching belongs to [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager)
+- `privacy.py` regex redaction: PII detection and redaction belong to [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore)
 - `model_evolution.ModelSelector`: model choice belongs to [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager); OpenAnchor should recommend, not select
 
 Where this repo's code still overlaps another tool's job, the owner's version is the reference and this repo will delegate to it.
@@ -278,14 +280,14 @@ Where this repo's code still overlaps another tool's job, the owner's version is
 
 - Compute cost with the vendored PyTokenCalc when the caller passes none.
 - Consume `llm-usage.v1` records from [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager) and [PyStreamAI](https://github.com/Mullassery/PyStreamAI) instead of re-deriving usage.
-- `openanchor.privacy` becomes the basis of one shared PII redaction component for the family.
+- PII detection and redaction move to [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore), which owns them for the family. `openanchor.privacy` is the starting point and will then call PyPrivacyCore.
 
 ### Privacy, PII and consent
 
 - Raw prompt and response capture is off by default. When enabled, a regex redaction pass runs by default, and a content hash and length are always recorded.
 - Regex redaction is a safety net, not a compliance guarantee.
 - Planned: tag stored events with a pseudonymous `subject_ref` and add a [PyDSR](https://github.com/Mullassery/PyDSR) connector so one person's events can be exported or erased.
-- The family's privacy plumbing is planned to use [PyConsent](https://github.com/Mullassery/PyConsent) (consent decisions), [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore) (records of processing, retention, DPIA screening) and [PyDSR](https://github.com/Mullassery/PyDSR) (access and erasure requests), shared with the MarTech tools.
+- The family's privacy plumbing is planned to use [PyConsent](https://github.com/Mullassery/PyConsent) (consent decisions), [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore) (PII detection and redaction, records of processing, retention, DPIA screening) and [PyDSR](https://github.com/Mullassery/PyDSR) (access and erasure requests), shared with the MarTech tools.
 
 ### Other related projects
 
