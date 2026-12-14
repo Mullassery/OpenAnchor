@@ -229,15 +229,69 @@ mypy openanchor/
 bandit --ini .bandit -r openanchor/
 ```
 
-## Related projects
+## Part of LLM Tooling & Intelligence
 
-- [PyAPICheck](../PyAPICheck) — API security discovery with cited risk scores
-- [PyBeamGuard](../PyBeamGuard) — Apache Beam and Dataflow pipeline analysis
-- [PyNetworkIntel](../PyNetworkIntel) — network discovery and anomaly detection
-- [OpenAnchor](../OpenAnchor) — LLM token-usage intelligence middleware
-- [PyAgentHound](../PyAgentHound) — trace, detect, and explain AI agent failures
-- [PyVectorHound](../PyVectorHound) — diagnose RAG retrieval failures
-- [Browse all projects](../Mullassery-profile)
+OpenAnchor is one of ten tools in the [LLM Tooling & Intelligence](https://github.com/Mullassery#llm-tooling--intelligence) family. Each tool runs on its own and owns one job. Shared contracts between them are being added; this section says plainly which connections exist today and which are planned.
+
+| Layer | Repo | Owns |
+|---|---|---|
+| Core infrastructure | [PyTokenCalc](https://github.com/Mullassery/PyTokenCalc) | Token counts, the price list, usage reconciliation |
+|  | [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager) | Routing model calls across hosted and local providers |
+|  | **OpenAnchor** (this repo) | Attributing token usage and cost inside your app |
+|  | [PyStreamAI](https://github.com/Mullassery/PyStreamAI) | Serving and deploying your own models |
+| Context engineering | [PyContextFold](https://github.com/Mullassery/PyContextFold) | Folding content to fit a token budget, with loss labels |
+|  | [PyStreamMCP](https://github.com/Mullassery/PyStreamMCP) | Query planning and source discovery for agents |
+|  | [PyStreamPDF](https://github.com/Mullassery/PyStreamPDF) | Turning PDFs into token-budgeted chunks |
+| RAG intelligence | [PyVectorHound](https://github.com/Mullassery/PyVectorHound) | Why retrieval is weak |
+| Agent observability | [PyAgentHound](https://github.com/Mullassery/PyAgentHound) | Why an agent run failed |
+| Applied AI | [PyInterviewBot](https://github.com/Mullassery/PyInterviewBot) | Voice AI interviews on local models |
+
+### What this repo owns
+
+**Owns**
+
+- Capturing calls an app makes directly, for example through LangChain middleware
+- Attributing usage and cost across dimensions (tenant, feature, session and more)
+- Spend reports, alerts and recommendations
+
+**Does not own** (and who does)
+
+- Prices and token counts: [PyTokenCalc](https://github.com/Mullassery/PyTokenCalc)
+- Choosing a model or blocking a call: [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager)
+- Response caching: [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager)
+- Per-run debugging traces: [PyAgentHound](https://github.com/Mullassery/PyAgentHound)
+
+**Overlaps still in the code** (to be handed to the owner)
+
+- `semantic_cache.py`: response caching belongs to [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager)
+- `model_evolution.ModelSelector`: model choice belongs to [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager); OpenAnchor should recommend, not select
+
+Where this repo's code still overlaps another tool's job, the owner's version is the reference and this repo will delegate to it.
+
+### Works with today
+
+- Vendors [PyTokenCalc](https://github.com/Mullassery/PyTokenCalc) in `vendors/pytokencalc`, but the collector does not yet compute cost with it.
+- Exports spans with `gen_ai.*` and `llm.*` attributes, which [PyAgentHound](https://github.com/Mullassery/PyAgentHound)'s OTLP ingest reads. This hand-off has not been tested end to end.
+- [PyContextFold](https://github.com/Mullassery/PyContextFold) has an optional benchmark adapter.
+
+### Planned family integrations
+
+- Compute cost with the vendored PyTokenCalc when the caller passes none.
+- Consume `llm-usage.v1` records from [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager) and [PyStreamAI](https://github.com/Mullassery/PyStreamAI) instead of re-deriving usage.
+- `openanchor.privacy` becomes the basis of one shared PII redaction component for the family.
+
+### Privacy, PII and consent
+
+- Raw prompt and response capture is off by default. When enabled, a regex redaction pass runs by default, and a content hash and length are always recorded.
+- Regex redaction is a safety net, not a compliance guarantee.
+- Planned: tag stored events with a pseudonymous `subject_ref` and add a [PyDSR](https://github.com/Mullassery/PyDSR) connector so one person's events can be exported or erased.
+- The family's privacy plumbing is planned to use [PyConsent](https://github.com/Mullassery/PyConsent) (consent decisions), [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore) (records of processing, retention, DPIA screening) and [PyDSR](https://github.com/Mullassery/PyDSR) (access and erasure requests), shared with the MarTech tools.
+
+### Other related projects
+
+- [PyAPICheck](https://github.com/Mullassery/PyAPICheck) — API security discovery, including MCP and agent security graphs
+
+[Browse all projects →](https://github.com/Mullassery)
 
 ## License
 
