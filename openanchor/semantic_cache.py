@@ -13,8 +13,10 @@ Embedding providers:
     - ``HashingEmbeddingProvider``: a dependency-free, deterministic
       feature-hashing embedder used as an offline/CI fallback when Ollama
       isn't reachable. It's a real (if simple) bag-of-words hashing
-      scheme — semantically related text still gets higher cosine
-      similarity than unrelated text — not a stub.
+      scheme. Because it can't tell prompts apart that differ by one
+      decisive word, ``find_similar`` only reuses an entry under it when
+      the content words match in order (case, punctuation and filler
+      words may differ).
 
 ``default_embedder()`` picks Ollama when reachable and falls back to the
 hashing embedder otherwise, so the cache is always fully functional.
@@ -41,6 +43,18 @@ logger = logging.getLogger(__name__)
 
 _WORD_RE = re.compile(r"\w+")
 
+# Words a lexical (bag-of-words) embedder may ignore when deciding whether two
+# prompts ask the same thing. Deliberately small: negations ("not", "no",
+# "don", "t") and every content word stay significant.
+_FILLER_WORDS = frozenset(
+    {"a", "an", "the", "is", "are", "was", "were", "be", "s", "of", "please", "kindly"}
+)
+
+
+def _content_tokens(text: str) -> List[str]:
+    """Lower-cased word tokens in order, without filler words."""
+    return [t for t in _WORD_RE.findall(text.lower()) if t not in _FILLER_WORDS]
+
 
 # --------------------------------------------------------------------------
 # Embedding providers
@@ -62,6 +76,12 @@ class EmbeddingProvider(ABC):
     @property
     def name(self) -> str:
         return self.__class__.__name__
+
+    #: True when the embedding only reflects which words occur, not what the
+    #: prompt means. Cosine similarity from such an embedder cannot tell
+    #: "approve the refund" from "reject the refund", so the cache will only
+    #: reuse an answer when the prompts' content words match in order.
+    lexical: bool = False
 
 
 class OllamaEmbeddingProvider(EmbeddingProvider):
@@ -163,6 +183,8 @@ class HashingEmbeddingProvider(EmbeddingProvider):
     requires no network access or model download, which makes it a safe
     default for CI/tests and for environments without Ollama.
     """
+
+    lexical = True
 
     def __init__(self, dim: int = 256):
         self._dim = dim
@@ -383,12 +405,24 @@ class SemanticCacheStore:
         model: Optional[str] = None,
         record_lookup: bool = True,
     ) -> List[CacheMatch]:
-        """Real cosine-similarity lookup against stored (non-expired) entries."""
+        """Real cosine-similarity lookup against stored (non-expired) entries.
+
+        With a lexical embedder (the offline hashing fallback) a high
+        similarity only means the prompts share vocabulary, so a stored entry
+        is returned only if its content words also match the query's in
+        order; otherwise prompts differing by one decisive word (approve vs
+        reject, a different order id) would share a cached response.
+        """
         query_embedding = self.embedder.embed(query_prompt)
         rows = self._live_entries(model=model)
+        query_tokens = (
+            _content_tokens(query_prompt) if self.embedder.lexical else None
+        )
 
         scored: List[CacheMatch] = []
         for row in rows:
+            if query_tokens is not None and _content_tokens(row["prompt"]) != query_tokens:
+                continue
             candidate_embedding = json.loads(row["embedding"])
             similarity = cosine_similarity(query_embedding, candidate_embedding)
             if similarity >= similarity_threshold:

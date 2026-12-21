@@ -68,7 +68,7 @@ class TestCachePromptEmbeddingAndFind:
         assert cached["embedding_dim"] == 32
 
         found = run(handler.find_cached_similar(
-            "What's the weather today?", similarity_threshold=0.3
+            "what's the weather like today", similarity_threshold=0.3
         ))
         assert found["total_matches"] >= 1
         assert found["matches"][0]["response"] == "Sunny"
