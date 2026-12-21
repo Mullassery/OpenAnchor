@@ -78,7 +78,7 @@ class TestSemanticCacheStorePutAndFind:
     def test_find_similar_finds_a_near_duplicate(self, store):
         store.put("What is the capital of France?", response="Paris")
         matches = store.find_similar(
-            "What is the capital city of France?", similarity_threshold=0.3
+            "what's the capital of france", similarity_threshold=0.3
         )
         assert len(matches) == 1
         assert matches[0].response == "Paris"
@@ -130,7 +130,7 @@ class TestSemanticCacheStoreTTL:
 class TestSemanticCacheStoreStats:
     def test_lookup_stats_reflects_real_hits_and_misses(self, store):
         store.put("cats are great pets", response="agreed")
-        store.find_similar("cats are wonderful pets", similarity_threshold=0.3)  # hit
+        store.find_similar("Cats are great pets!", similarity_threshold=0.3)  # hit
         store.find_similar("quantum physics equations", similarity_threshold=0.9)  # miss
 
         stats = store.lookup_stats()
@@ -202,3 +202,60 @@ class TestSemanticCacheStoreClearAndExport:
         assert entries[0]["prompt"] == "hello"
         assert entries[0]["response"] == "world"
         assert entries[0]["model"] == "gpt-4"
+
+
+class TestLexicalFallbackDoesNotConflatePrompts:
+    """The hashing fallback only sees shared words; it must not reuse an
+    answer for a prompt that differs by a decisive word."""
+
+    def test_opposite_action_is_not_a_hit(self, store):
+        store.put(
+            "Should I approve the refund for order 1234 placed by the customer?",
+            response="Yes, approve it.",
+        )
+        query = "Should I reject the refund for order 1234 placed by the customer?"
+        # The vectors alone would clear the default threshold...
+        a = store.embedder.embed(query)
+        b = store.embedder.embed(
+            "Should I approve the refund for order 1234 placed by the customer?"
+        )
+        assert cosine_similarity(a, b) >= 0.85
+        # ...but the cache must not hand back the "approve" answer.
+        assert store.find_similar(query) == []
+
+    def test_different_identifier_is_not_a_hit(self, store):
+        store.put("Cancel order 1234", response="cancelled 1234")
+        assert store.find_similar("Cancel order 9999", similarity_threshold=0.0) == []
+
+    def test_word_order_matters(self, store):
+        store.put("transfer funds from savings to checking", response="done")
+        assert store.find_similar(
+            "transfer funds from checking to savings", similarity_threshold=0.0
+        ) == []
+
+    def test_negation_is_significant(self, store):
+        store.put("is the service healthy", response="yes")
+        assert store.find_similar(
+            "is the service not healthy", similarity_threshold=0.0
+        ) == []
+
+    def test_case_punctuation_and_filler_words_still_hit(self, store):
+        store.put("What is the status of order 1234?", response="shipped")
+        matches = store.find_similar("what's status of the order 1234")
+        assert [m.response for m in matches] == ["shipped"]
+
+    def test_semantic_embedder_keeps_fuzzy_matching(self, tmp_path):
+        class FakeSemantic(HashingEmbeddingProvider):
+            lexical = False
+
+        s = SemanticCacheStore(
+            db_path=str(tmp_path / "sem.db"), embedder=FakeSemantic(dim=128)
+        )
+        try:
+            s.put("What is the capital of France?", response="Paris")
+            matches = s.find_similar(
+                "What is the capital city of France?", similarity_threshold=0.3
+            )
+            assert [m.response for m in matches] == ["Paris"]
+        finally:
+            s.close()
