@@ -2,10 +2,19 @@
 
 LLM token-attribution middleware — capture, attribute, and observe every LLM call, with real OpenTelemetry export and real semantic caching.
 
-[![Tests](../openanchor/actions/workflows/ci.yml/badge.svg)](../openanchor/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/openanchor)](https://pypi.org/project/openanchor/)
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue)](https://www.python.org)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+<!-- badges:start -->
+[![PyPI Version](https://img.shields.io/pypi/v/openanchor?logo=pypi&logoColor=white)](https://pypi.org/project/openanchor/)
+[![PyPI Downloads](https://img.shields.io/pypi/dm/openanchor?label=downloads%2Fmonth&logo=pypi&logoColor=white)](https://pypistats.org/packages/openanchor)
+[![Python Versions](https://img.shields.io/pypi/pyversions/openanchor?logo=python&logoColor=white)](https://pypi.org/project/openanchor/)
+[![License](https://img.shields.io/github/license/Mullassery/OpenAnchor)](https://github.com/Mullassery/OpenAnchor/blob/main/LICENSE)
+
+[![CI](https://github.com/Mullassery/OpenAnchor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mullassery/OpenAnchor/actions/workflows/ci.yml)
+
+[![GitHub Stars](https://img.shields.io/github/stars/Mullassery/OpenAnchor?style=social)](https://github.com/Mullassery/OpenAnchor/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/Mullassery/OpenAnchor?style=social)](https://github.com/Mullassery/OpenAnchor/forks)
+[![Last Commit](https://img.shields.io/github/last-commit/Mullassery/OpenAnchor)](https://github.com/Mullassery/OpenAnchor/commits/main)
+[![Open Issues](https://img.shields.io/github/issues/Mullassery/OpenAnchor)](https://github.com/Mullassery/OpenAnchor/issues)
+<!-- badges:end -->
 
 ## What it is
 
