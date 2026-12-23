@@ -79,6 +79,21 @@ middleware, OTEL export, semantic caching, the MCP tools, and the cost-governanc
 modules are implemented and tested. See [CHANGELOG.md](CHANGELOG.md) for release
 history and [docs/](docs/) for architecture and roadmap material.
 
+## What is tested
+
+**Well**: automated tests run the real code, including failures, against the real database or service it needs. **Partly**: only some paths are tested, or a local stand-in replaces the outside service. **No**: no automated test runs it. Try anything not marked **Well** with your own setup before you rely on it.
+
+| Area | Tested | How | Not tested |
+|---|---|---|---|
+| Recording tokens, storage, six-way attribution | **Well** | Python tests with a real SQLite file | Many processes writing at once |
+| Privacy: hashing, no raw prompts by default | **Well** | Python tests | No known gap |
+| LangChain and OpenTelemetry | **Partly** | Python tests | A live collector; long-running applications |
+| Semantic cache | **Partly** | A stand-in for the embedding model | A real embedding model |
+| Provider pricing and instrumentation | **Partly** | Stand-ins | Real provider replies |
+| `federated_learning`, `model_evolution`, `multi_agent_optimization` | **Partly** | Unit tests of each part | Not connected: call it yourself |
+
+Last checked: 2026-12-23.
+
 ## Auto-instrumentation
 
 Bridge OpenLLMetry/OpenInference instrumentors into OpenAnchor without changing
