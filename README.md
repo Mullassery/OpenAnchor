@@ -74,7 +74,7 @@ both backed by actual embeddings and storage rather than mocked stand-ins.
 
 ## Project status
 
-**Alpha (v0.6.1).** The collector/attribution/analytics core, storage, LangChain
+**Alpha (v0.6.4).** The collector/attribution/analytics core, storage, LangChain
 middleware, OTEL export, semantic caching, the MCP tools, and the cost-governance
 modules are implemented and tested. See [CHANGELOG.md](CHANGELOG.md) for release
 history and [docs/](docs/) for architecture and roadmap material.
@@ -234,7 +234,7 @@ curl http://localhost:8080/health
 ## Known issues and deferred work
 
 **Blocked / failed:**
-- OTel/OpenInference auto-instrumentation and more framework adapters.
+- More framework adapters. (OpenLLMetry/OpenInference auto-instrumentation has shipped; see [Auto-instrumentation](#auto-instrumentation).)
 
 **Rejected / deferred:**
 - A dashboard; export to Langfuse/Phoenix/Helicone.
